@@ -35,7 +35,8 @@ When it works, tick **Enforce HTTPS**.
 - [x] **Donate button**: linked to the charity's Square page (`https://square.link/u/84GEkUPb`), with a QR code (`assets/donate-qr.png`) on the Donate page.
 - [ ] **Gift Aid**: Square doesn't collect Gift Aid declarations. If the charity claims Gift Aid, it needs a separate declaration (e.g. a form or a donation platform that supports it).
 - [ ] **Donation impact lines** in `js/main.js` (£10 / £25 / £50 / £100) are illustrative. Confirm wording with the charity.
-- [ ] **Contact details**: add the confirmed phone number and postal address in the Contact section.
+- [ ] **Contact details**: phone number added (07944 240774). Add a postal address if the charity wants one shown.
+- [ ] **Trustee photos**: the About us page shows initials. To add photos, put them in `assets/team/` and follow the comment on each card.
 - [ ] **Contact form**: GitHub Pages can't process forms; it currently opens the visitor's email app. For a real form, use [Formspree](https://formspree.io) and replace the form `action`.
 - [ ] **News photos**: check each news story's photo matches the story.
 - [ ] **Drafted wording**: the Bhamo appeal text and the "More ways you can help" cards (give monthly, fundraise, volunteer) were written for the redesign. Check the charity is happy with them.
