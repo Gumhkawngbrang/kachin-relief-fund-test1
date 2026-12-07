@@ -386,6 +386,10 @@ p { margin: 0 0 1em; }
 .person:nth-child(3n):not(.person-lead) .avatar { background: #1f4fa8; }
 .person:hover .avatar { transform: scale(1.06); box-shadow: 0 0 0 4px var(--white), 0 0 0 7px var(--gold); }
 .person h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.person { position: relative; }
+.social { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-top: 14px; border-radius: 50%; background: #1877f2; color: var(--white); transition: transform .3s var(--ease), box-shadow .3s; }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
+.social:hover { color: var(--white); transform: translateY(-3px) scale(1.08); box-shadow: 0 8px 18px rgba(24,119,242,.4); }
 .person p { margin: 0; color: var(--red); font-weight: 700; font-size: .92rem; text-transform: uppercase; letter-spacing: .08em; }
 
 /* ---------- Floating buttons ---------- */
