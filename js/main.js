@@ -249,9 +249,9 @@ if (quotes.length > 1 && qDots) {
 }
 
 /* ---------- Donations ---------- */
-// TODO: set DONATE_URL to the charity's real donation page.
-// If the provider supports an amount parameter, it is added automatically.
-const DONATE_URL = '#';
+// The charity's Square payment page. The amount is confirmed on Square's page,
+// so the buttons here only show what a gift can do and the Gift Aid total.
+const DONATE_URL = 'https://square.link/u/84GEkUPb';
 const impacts = {
   10: '£10 helps provide food essentials for a displaced family.',
   25: '£25 helps provide essential medicines for an IDP camp clinic.',
@@ -274,7 +274,7 @@ function setAmount(amount) {
   if (giftAid) giftAid.textContent = fmt(Math.round(amount * 125) / 100);
   if (donateLink) {
     donateLink.firstChild.textContent = `Donate ${fmt(amount)} `;
-    donateLink.href = DONATE_URL === '#' ? '#' : `${DONATE_URL}?amount=${amount}`;
+    donateLink.href = DONATE_URL;
   }
   $$('.amount').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.amount) === amount));
 }

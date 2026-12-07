@@ -32,7 +32,8 @@ Only once the trustees agree to replace the current site. In **Settings → Page
 When it works, tick **Enforce HTTPS**.
 
 ## Before going live
-- [ ] **Donate button**: set `DONATE_URL` in `js/main.js` to the real donation page (JustGiving, PayPal, etc.).
+- [x] **Donate button**: linked to the charity's Square page (`https://square.link/u/84GEkUPb`), with a QR code (`assets/donate-qr.png`) on the Donate page.
+- [ ] **Gift Aid**: Square doesn't collect Gift Aid declarations. If the charity claims Gift Aid, it needs a separate declaration (e.g. a form or a donation platform that supports it).
 - [ ] **Donation impact lines** in `js/main.js` (£10 / £25 / £50 / £100) are illustrative. Confirm wording with the charity.
 - [ ] **Contact details**: add the confirmed phone number and postal address in the Contact section.
 - [ ] **Contact form**: GitHub Pages can't process forms; it currently opens the visitor's email app. For a real form, use [Formspree](https://formspree.io) and replace the form `action`.

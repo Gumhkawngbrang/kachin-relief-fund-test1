@@ -299,6 +299,14 @@ p { margin: 0 0 1em; }
 .giftaid strong { color: var(--green); font-size: 1.05rem; }
 .donate-box .btn-block { margin-top: 8px; }
 .muted { margin-top: 14px; text-align: center; }
+.secure-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 0; font-size: .85rem; text-align: center; }
+.secure-note svg { width: 15px; height: 15px; flex: none; fill: var(--green); }
+.qr-donate { display: flex; align-items: center; gap: 18px; margin-top: 20px; padding: 16px; border: 2px dashed var(--grey-2); border-radius: 10px; transition: border-color .25s, background .25s; }
+.qr-donate:hover { border-color: var(--red); background: #fff7f8; }
+.qr-donate img { width: 132px; height: 132px; flex: none; border-radius: 6px; transition: transform .35s var(--ease); }
+.qr-donate:hover img { transform: scale(1.06); }
+.qr-donate strong { font-family: var(--font-head); font-size: 1.1rem; color: var(--ink); }
+.qr-donate p { margin: 4px 0 0; font-size: .92rem; }
 
 /* ---------- Contact ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 84px); align-items: start; }
@@ -399,6 +407,7 @@ body.show-floats .to-top, body.show-floats .float-donate { opacity: 1; pointer-e
   .appeal, .mission-inner, .donate, .split, .news-grid, .help-grid { grid-template-columns: 1fr; }
   .page-banner::before { background: linear-gradient(0deg, rgba(0,11,36,.9), rgba(0,11,36,.55)); }
   .cta-actions, .cta-actions .btn { width: 100%; }
+  .qr-donate img { width: 104px; height: 104px; }
   .appeal { min-height: 0; }
   .appeal-img { aspect-ratio: 4 / 3; }
   .appeal-flip .appeal-img { order: 0; }
