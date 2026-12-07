@@ -1,0 +1,47 @@
+# The Kachin Relief Fund — website
+
+Static website for **The Kachin Relief Fund** (UK registered charity no. 1148586).
+Plain HTML, CSS and JavaScript, no build step, so it can be hosted free on **GitHub Pages**.
+
+```
+kachin-relief-site/
+├── index.html            # the whole site (one page with sections)
+├── css/style.css         # all styling and hover effects
+├── js/main.js            # slideshow, gallery viewer, counters, donate picker, menu
+├── assets/
+│   ├── logo.png          # charity logo, transparent (for light backgrounds)
+│   ├── logo-light.png    # same logo with white lettering (for dark backgrounds)
+│   ├── favicon.png       # browser tab icon
+│   ├── apple-touch-icon.png
+│   └── images/           # photos: name.jpg (full size) and name-sm.jpg (thumbnail)
+└── README.md
+```
+
+## Publish on GitHub Pages
+1. Create a new **public** repository on GitHub (e.g. `kachin-relief-site`).
+2. Click **uploading an existing file** and drag in everything *inside* this folder
+   (index.html, README.md, css, js, assets). Not the outer folder itself. Then **Commit changes**.
+3. **Settings → Pages** → Source: *Deploy from a branch* → `main` / `/ (root)` → **Save**.
+4. After 1–2 minutes the site is live at `https://YOUR-USERNAME.github.io/kachin-relief-site/`.
+
+### Using kachinrelief.org.uk
+Only once the trustees agree to replace the current site. In **Settings → Pages → Custom domain** enter
+`kachinrelief.org.uk`, then at the domain registrar add:
+- `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `CNAME` record for `www` → `YOUR-USERNAME.github.io`
+When it works, tick **Enforce HTTPS**.
+
+## Before going live
+- [ ] **Donate button**: set `DONATE_URL` in `js/main.js` to the real donation page (JustGiving, PayPal, etc.).
+- [ ] **Donation impact lines** in `js/main.js` (£10 / £25 / £50 / £100) are illustrative. Confirm wording with the charity.
+- [ ] **Contact details**: add the confirmed phone number and postal address in the Contact section.
+- [ ] **Contact form**: GitHub Pages can't process forms; it currently opens the visitor's email app. For a real form, use [Formspree](https://formspree.io) and replace the form `action`.
+- [ ] **News photos**: check each news story's photo matches the story.
+- [ ] **Event**: replace "Music For Food" (Nov 2025) with the next upcoming event.
+- [ ] **Photo consent**: confirm the charity is happy to publish photos showing children's faces.
+
+## Changing photos
+- **Slideshow** (top of page): edit the `<figure class="slide">` blocks in `index.html`. Each has an `<img>` and a caption.
+- **Gallery**: edit the `<button class="g-item">` blocks. `data-full` is the large photo; the `<img>` is the thumbnail.
+  Add `g-wide` or `g-tall` to the class to make a photo span two columns or rows.
+- Keep photos around 1400px wide (and a ~720px `-sm` copy for thumbnails) so the site loads quickly.
