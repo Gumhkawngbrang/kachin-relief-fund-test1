@@ -37,11 +37,13 @@ When it works, tick **Enforce HTTPS**.
 - [ ] **Contact details**: add the confirmed phone number and postal address in the Contact section.
 - [ ] **Contact form**: GitHub Pages can't process forms; it currently opens the visitor's email app. For a real form, use [Formspree](https://formspree.io) and replace the form `action`.
 - [ ] **News photos**: check each news story's photo matches the story.
+- [ ] **Drafted wording**: the Bhamo appeal text and the "More ways you can help" cards (give monthly, fundraise, volunteer) were written for the redesign. Check the charity is happy with them.
+- [ ] **Social media**: add links in the footer (marked TODO) if the charity has pages.
 - [ ] **Event**: replace "Music For Food" (Nov 2025) with the next upcoming event.
 - [ ] **Photo consent**: confirm the charity is happy to publish photos showing children's faces.
 
 ## Changing photos
-- **Slideshow** (top of page): edit the `<figure class="slide">` blocks in `index.html`. Each has an `<img>` and a caption.
+- **Big photo slideshow** (top of page): edit the `<div class="hero-slide">` lines in `index.html`. Change the photo in `url(...)` and the caption in `data-caption`.
 - **Gallery**: edit the `<button class="g-item">` blocks. `data-full` is the large photo; the `<img>` is the thumbnail.
   Add `g-wide` or `g-tall` to the class to make a photo span two columns or rows.
 - Keep photos around 1400px wide (and a ~720px `-sm` copy for thumbnails) so the site loads quickly.

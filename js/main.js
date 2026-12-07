@@ -1,14 +1,13 @@
 // The Kachin Relief Fund — interactions. The page still works if JavaScript is off.
-document.documentElement.classList.add('js');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 /* ---------- Headline: reveal word by word ---------- */
 $$('.split-words').forEach((el) => {
-  const words = el.textContent.trim().split(/\s+/);
-  el.setAttribute('aria-label', el.textContent.trim());
-  el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
+  const text = el.textContent.trim();
+  el.setAttribute('aria-label', text);
+  el.innerHTML = text.split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
 });
 
 /* ---------- Header shrink, scroll progress, floating buttons ---------- */
@@ -18,9 +17,10 @@ const hero = $('.hero');
 function onScroll() {
   const y = window.scrollY;
   const max = document.documentElement.scrollHeight - innerHeight;
-  header.classList.toggle('is-scrolled', y > 20);
+  header.classList.toggle('is-scrolled', y > 40);
   if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-  document.body.classList.toggle('show-floats', hero && y > hero.offsetHeight * 0.8);
+  document.body.classList.toggle('show-floats', !!hero && y > hero.offsetHeight * 0.8);
+  if (hero && y < hero.offsetHeight * 0.5) $$('.site-nav a.is-current').forEach((a) => a.classList.remove('is-current'));
 }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
@@ -55,8 +55,7 @@ if (toggle && nav) {
 /* ---------- Fade sections in as they scroll into view ---------- */
 const reveals = $$('.reveal');
 if ('IntersectionObserver' in window && !reduceMotion) {
-  // stagger items that sit side by side
-  $$('.cards, .gallery, .news-grid, .impact-grid').forEach((group) =>
+  $$('.tiles, .gallery, .news-grid, .stats-grid, .help-grid').forEach((group) =>
     $$('.reveal', group).forEach((el, i) => el.style.setProperty('--delay', `${(i % 4) * 0.1}s`)));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
@@ -91,98 +90,46 @@ if ('IntersectionObserver' in window) {
   counters.forEach((el) => { el.textContent = el.dataset.target; });
 }
 
-/* ---------- Hero slideshow ---------- */
-const slider = $('.hero-slider');
-if (slider) {
-  const slides = $$('.slide', slider);
-  const dotsWrap = $('.slider-dots', slider);
-  const progress = $('.slide-progress span', slider);
-  const DURATION = 5500;
+/* ---------- Full-width hero slideshow ---------- */
+const slides = $$('.hero-slide');
+const heroDots = $('.hero-dots');
+const heroCaption = $('.hero-caption');
+if (slides.length) {
+  const DURATION = 6000;
   let current = 0;
   let timer = null;
-  let paused = false;
-
   const dots = slides.map((_, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', `Show photo ${i + 1}`);
-    b.addEventListener('click', () => { show(i); restart(); });
-    dotsWrap.appendChild(b);
+    b.style.setProperty('--dur', `${DURATION}ms`);
+    b.addEventListener('click', () => { show(i); start(); });
+    heroDots.appendChild(b);
     return b;
   });
-
   function show(i) {
     current = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => {
-      s.classList.toggle('is-active', n === current);
-      s.setAttribute('aria-hidden', String(n !== current));
+    slides.forEach((s, n) => s.classList.toggle('is-active', n === current));
+    dots.forEach((d, n) => {
+      d.removeAttribute('aria-current');
+      d.classList.toggle('done', n < current);
     });
-    dots.forEach((d, n) => d.setAttribute('aria-current', String(n === current)));
+    void dots[current].offsetWidth; // restart the fill animation
+    dots[current].setAttribute('aria-current', 'true');
+    if (heroCaption) {
+      heroCaption.classList.add('swap');
+      setTimeout(() => { heroCaption.textContent = slides[current].dataset.caption || ''; heroCaption.classList.remove('swap'); }, 300);
+    }
   }
-  function runProgress() {
-    if (!progress || reduceMotion) return;
-    progress.classList.remove('run');
-    void progress.offsetWidth; // restart the CSS animation
-    progress.style.setProperty('--dur', `${DURATION}ms`);
-    progress.classList.add('run');
+  function start() {
+    clearInterval(timer);
+    if (!reduceMotion && slides.length > 1) timer = setInterval(() => show(current + 1), DURATION);
   }
-  let remaining = DURATION;
-  let startedAt = 0;
-  function schedule(ms) {
-    clearTimeout(timer);
-    startedAt = Date.now();
-    remaining = ms;
-    timer = setTimeout(() => { show(current + 1); restart(); }, ms);
-  }
-  function restart() {
-    if (reduceMotion || slides.length < 2) return;
-    runProgress();
-    if (!paused) schedule(DURATION); else remaining = DURATION;
-  }
-  slider.addEventListener('mouseenter', () => {
-    paused = true; clearTimeout(timer);
-    remaining = Math.max(remaining - (Date.now() - startedAt), 300);
-  });
-  slider.addEventListener('mouseleave', () => { paused = false; schedule(remaining); });
-
-  $('.prev', slider).addEventListener('click', () => { show(current - 1); restart(); });
-  $('.next', slider).addEventListener('click', () => { show(current + 1); restart(); });
-
-  let touchX = null;
-  slider.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  slider.addEventListener('touchend', (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 40) { show(current + (dx < 0 ? 1 : -1)); restart(); }
-    touchX = null;
-  });
-
-  if (slides.length < 2) $$('.slider-btn, .slider-dots, .slide-progress', slider).forEach((el) => { el.hidden = true; });
+  // pause while the tab is hidden
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else start(); });
   show(0);
-  restart();
+  start();
 }
-
-/* ---------- Gentle 3D tilt on the work cards (mouse only) ---------- */
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion) {
-  $$('.card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `translateY(-10px) perspective(800px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-  });
-}
-
-/* ---------- Spotlight that follows the pointer (events section) ---------- */
-$$('.spotlight').forEach((sec) => {
-  sec.addEventListener('mousemove', (e) => {
-    const r = sec.getBoundingClientRect();
-    sec.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    sec.style.setProperty('--my', `${e.clientY - r.top}px`);
-  });
-});
 
 /* ---------- Gallery lightbox ---------- */
 const lb = $('.lightbox');
@@ -193,19 +140,16 @@ if (lb && items.length) {
   const count = $('.lb-count', lb);
   let idx = 0;
   let lastFocus = null;
-
   function open(i) {
     idx = (i + items.length) % items.length;
     const it = items[idx];
-    const thumb = $('img', it);
     img.src = it.dataset.full;
-    img.alt = thumb.alt;
+    img.alt = $('img', it).alt;
     cap.textContent = $('span', it).textContent;
     count.textContent = `${idx + 1} / ${items.length}`;
-    // replay the zoom-in animation on each photo
     img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
   }
-  function show(i) {
+  function showLb(i) {
     lastFocus = document.activeElement;
     open(i);
     lb.hidden = false;
@@ -217,7 +161,7 @@ if (lb && items.length) {
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
-  items.forEach((it, i) => it.addEventListener('click', () => show(i)));
+  items.forEach((it, i) => it.addEventListener('click', () => showLb(i)));
   $('.lb-close', lb).addEventListener('click', close);
   $('.lb-prev', lb).addEventListener('click', () => open(idx - 1));
   $('.lb-next', lb).addEventListener('click', () => open(idx + 1));
@@ -227,7 +171,7 @@ if (lb && items.length) {
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') open(idx - 1);
     if (e.key === 'ArrowRight') open(idx + 1);
-    if (e.key === 'Tab') { // keep keyboard focus inside the viewer
+    if (e.key === 'Tab') {
       const f = $$('button', lb);
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
@@ -270,7 +214,7 @@ if (quotes.length > 1 && qDots) {
   startQ();
 }
 
-/* ---------- Donation picker with Gift Aid ---------- */
+/* ---------- Donations ---------- */
 // TODO: set DONATE_URL to the charity's real donation page.
 // If the provider supports an amount parameter, it is added automatically.
 const DONATE_URL = '#';
@@ -298,24 +242,32 @@ function setAmount(amount) {
     donateLink.firstChild.textContent = `Donate ${fmt(amount)} `;
     donateLink.href = DONATE_URL === '#' ? '#' : `${DONATE_URL}?amount=${amount}`;
   }
+  $$('.amount').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.amount) === amount));
 }
-$$('.amount').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    $$('.amount').forEach((b) => b.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    if (custom) custom.value = '';
-    setAmount(Number(btn.dataset.amount));
-  });
-});
+$$('.amount').forEach((btn) => btn.addEventListener('click', () => {
+  if (custom) custom.value = '';
+  setAmount(Number(btn.dataset.amount));
+}));
 if (custom) {
   custom.addEventListener('input', () => {
     const v = Math.floor(Number(custom.value));
-    if (v >= 1) {
-      $$('.amount').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.amount) === v));
-      setAmount(v);
-    }
+    if (v >= 1) setAmount(v);
   });
 }
+
+// Quick donate in the hero: pick an amount, then jump to the donate box with it chosen
+const heroDonate = $('#hero-donate');
+let heroAmount = 25;
+$$('.chip').forEach((chip) => chip.addEventListener('click', () => {
+  $$('.chip').forEach((c) => c.classList.remove('is-active'));
+  chip.classList.add('is-active');
+  heroAmount = Number(chip.dataset.amount);
+  if (heroDonate) heroDonate.firstChild.textContent = `Donate ${fmt(heroAmount)} now `;
+}));
+if (heroDonate) heroDonate.addEventListener('click', () => {
+  if (custom) custom.value = '';
+  setAmount(heroAmount);
+});
 
 /* ---------- Footer year ---------- */
 const year = $('#year');
