@@ -42,6 +42,12 @@ When it works, tick **Enforce HTTPS**.
 - [ ] **Event**: replace "Music For Food" (Nov 2025) with the next upcoming event.
 - [ ] **Photo consent**: confirm the charity is happy to publish photos showing children's faces.
 
+## How the pages work
+The site is one file (`index.html`) split into pages. Each page is a block like
+`<div class="view" id="about" data-title="About us">`, marked with a comment `PAGE: About us`.
+Only the page you click in the menu is shown; its address is `…/#about`, so links can be shared.
+To add a page, copy a whole `view` block, give it a new `id`, and add a menu link to `#that-id`.
+
 ## Changing photos
 - **Big photo slideshow** (top of page): edit the `<div class="hero-slide">` lines in `index.html`. Change the photo in `url(...)` and the caption in `data-caption`.
 - **Gallery**: edit the `<button class="g-item">` blocks. `data-full` is the large photo; the `<img>` is the thumbnail.

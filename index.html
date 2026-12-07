@@ -37,7 +37,7 @@
   <!-- ===== Header ===== -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="The Kachin Relief Fund home">
+      <a href="#home" class="brand" aria-label="The Kachin Relief Fund home">
         <img src="assets/logo.png" alt="" width="433" height="466">
         <span>The Kachin<br>Relief Fund</span>
       </a>
@@ -45,6 +45,7 @@
         <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
       </button>
       <nav id="site-nav" class="site-nav">
+        <a href="#home">Home</a>
         <a href="#work">What we do</a>
         <a href="#help">Get involved</a>
         <a href="#news">News</a>
@@ -57,6 +58,8 @@
 
   <main id="main">
 
+    <!-- ================= PAGE: Home ================= -->
+    <div class="view" id="home" data-title="Home">
     <!-- ===== Hero: full-width photo slideshow =====
          To change photos, edit the <div class="hero-slide"> lines below (each one is a photo). -->
     <section class="hero" aria-label="Donate to The Kachin Relief Fund">
@@ -124,8 +127,42 @@
       </article>
     </section>
 
+    <!-- ===== Supporter quotes ===== -->
+    <section class="quotes-band" aria-labelledby="voices-title">
+      <div class="container quotes-wrap reveal">
+        <h2 id="voices-title" class="sr-only">What supporters say</h2>
+        <div class="quotes" aria-live="polite">
+          <blockquote class="quote is-active">“Incredible organization, truly making a difference.”</blockquote>
+          <blockquote class="quote">“Their dedication is inspiring, providing hope and support to those in need.”</blockquote>
+          <blockquote class="quote">“Their impact is undeniable, transforming lives and communities with their unwavering commitment.”</blockquote>
+        </div>
+        <div class="quote-dots" role="group" aria-label="Choose quote"></div>
+      </div>
+    </section>
+
+    <!-- ===== Call to action ===== -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <h2>Ready to help a family today?</h2>
+        <div class="cta-actions">
+          <a href="#donate" class="btn btn-big btn-white">Donate now <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#help" class="btn btn-big btn-ghost">Other ways to help</a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ================= PAGE: What we do ================= -->
+    <div class="view" id="work" data-title="What we do">
+    <header class="page-banner" style="background-image: url('assets/images/rice-distribution-hall.jpg')">
+      <div class="container">
+        <p class="kicker kicker-light">What we do</p>
+        <h1>Relief, medicine, education and justice</h1>
+        <p>Since 2009 we have funded practical help for families displaced by conflict in Kachin State.</p>
+      </div>
+    </header>
     <!-- ===== What we do ===== -->
-    <section class="section section-grey" id="work">
+    <section class="section">
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker">What we do</p>
@@ -168,61 +205,6 @@
       </div>
     </section>
 
-    <!-- ===== Mission band ===== -->
-    <section class="mission" id="about">
-      <div class="container mission-inner">
-        <div class="reveal">
-          <p class="kicker kicker-light">About us</p>
-          <h2>Compassion at the core of everything we do</h2>
-        </div>
-        <div class="mission-text reveal">
-          <p>The Kachin Relief Fund was established in 2009 by the Kachin community in the UK, just as conflict was resuming in Kachin State. We exist to meet the urgent needs of our compatriots back home.</p>
-          <p>Working alongside local NGOs, civil society organisations and religious institutions, we make sure aid reaches the people who need it most, with transparency and accountability for every donation.</p>
-          <ul class="values">
-            <li>Compassion</li>
-            <li>Transparency</li>
-            <li>Accountability</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== News ===== -->
-    <section class="section" id="news">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Latest news</p>
-          <h2>Stories from the field</h2>
-        </div>
-        <div class="news-grid">
-          <!-- TODO: check each news photo matches its story, or swap it for the right one -->
-          <article class="story reveal">
-            <div class="story-img"><img src="assets/images/volunteers-packing-food-sm.jpg" alt="Volunteers preparing supplies" loading="lazy"><span class="tag">Medical aid</span></div>
-            <div class="story-body">
-              <h3>Medical supplies delivered to IDP camps</h3>
-              <p>KRF provided essential medical supplies to IDP camps in July.</p>
-              <p class="jinghpaw" lang="kac">Kachin Relief Fund kaw nna lawu na IDP camps ni hta ahkyak ai tsi mawan ni July shata hta dangdi ai made shawng garum lu sai.</p>
-            </div>
-          </article>
-          <article class="story reveal">
-            <div class="story-img"><img src="assets/images/rice-distribution-hall-sm.jpg" alt="Food being distributed to a community" loading="lazy"><span class="tag">Flood relief</span></div>
-            <div class="story-body">
-              <h3>Food and medicine for flood-affected communities</h3>
-              <p>KRF delivered essential food and medicines to flood-affected villagers in the Myitkyina area.</p>
-              <p class="jinghpaw" lang="kac">Hka hpyen a majaw jam jau hkrum nga ai Myitkyina makau grup yin na myu sha ni hpe Kachin Relief Fund hku nna ra kadawng nga ai malu masha hte tsi mawan ni shalai garum la lu sai.</p>
-            </div>
-          </article>
-          <article class="story reveal">
-            <div class="story-img"><img src="assets/images/agm-meeting-sm.jpg" alt="Trustees and members at the Annual General Meeting" loading="lazy"><span class="tag">Governance</span></div>
-            <div class="story-body">
-              <h3>AGM 2024/2025</h3>
-              <p>Our Annual General Meeting, held on Saturday 14 June 2025, was a success. Thank you to all members and supporters who attended.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== Gallery ===== -->
     <section class="section section-grey" id="gallery">
       <div class="container">
@@ -247,8 +229,19 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- ================= PAGE: Get involved ================= -->
+    <div class="view" id="help" data-title="Get involved">
+    <header class="page-banner" style="background-image: url('assets/images/uk-fundraising-stall.jpg')">
+      <div class="container">
+        <p class="kicker kicker-light">Get involved</p>
+        <h1>Join the Kachin community in the UK</h1>
+        <p>Give, fundraise or volunteer. Every contribution helps a displaced family.</p>
+      </div>
+    </header>
     <!-- ===== More ways to help ===== -->
-    <section class="section" id="help">
+    <section class="section">
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker">Get involved</p>
@@ -283,21 +276,144 @@
       </div>
     </section>
 
-    <!-- ===== Supporter quotes ===== -->
-    <section class="quotes-band" aria-labelledby="voices-title">
-      <div class="container quotes-wrap reveal">
-        <h2 id="voices-title" class="sr-only">What supporters say</h2>
-        <div class="quotes" aria-live="polite">
-          <blockquote class="quote is-active">“Incredible organization, truly making a difference.”</blockquote>
-          <blockquote class="quote">“Their dedication is inspiring, providing hope and support to those in need.”</blockquote>
-          <blockquote class="quote">“Their impact is undeniable, transforming lives and communities with their unwavering commitment.”</blockquote>
+    <!-- ===== Call to action (Get involved) ===== -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <h2>Ready to help a family today?</h2>
+        <div class="cta-actions">
+          <a href="#donate" class="btn btn-big btn-white">Donate now <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#contact" class="btn btn-big btn-ghost">Contact us</a>
         </div>
-        <div class="quote-dots" role="group" aria-label="Choose quote"></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ================= PAGE: News ================= -->
+    <div class="view" id="news" data-title="News">
+    <header class="page-banner" style="background-image: url('assets/images/volunteers-packing-food.jpg')">
+      <div class="container">
+        <p class="kicker kicker-light">News</p>
+        <h1>News and updates</h1>
+        <p>Updates on our relief work in Kachin State and our events in the UK.</p>
+      </div>
+    </header>
+    <!-- ===== News ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Latest news</p>
+          <h2>Stories from the field</h2>
+        </div>
+        <div class="news-grid">
+          <!-- TODO: check each news photo matches its story, or swap it for the right one -->
+          <article class="story reveal">
+            <div class="story-img"><img src="assets/images/volunteers-packing-food-sm.jpg" alt="Volunteers preparing supplies" loading="lazy"><span class="tag">Medical aid</span></div>
+            <div class="story-body">
+              <h3>Medical supplies delivered to IDP camps</h3>
+              <p>KRF provided essential medical supplies to IDP camps in July.</p>
+              <p class="jinghpaw" lang="kac">Kachin Relief Fund kaw nna lawu na IDP camps ni hta ahkyak ai tsi mawan ni July shata hta dangdi ai made shawng garum lu sai.</p>
+            </div>
+          </article>
+          <article class="story reveal">
+            <div class="story-img"><img src="assets/images/rice-distribution-hall-sm.jpg" alt="Food being distributed to a community" loading="lazy"><span class="tag">Flood relief</span></div>
+            <div class="story-body">
+              <h3>Food and medicine for flood-affected communities</h3>
+              <p>KRF delivered essential food and medicines to flood-affected villagers in the Myitkyina area.</p>
+              <p class="jinghpaw" lang="kac">Hka hpyen a majaw jam jau hkrum nga ai Myitkyina makau grup yin na myu sha ni hpe Kachin Relief Fund hku nna ra kadawng nga ai malu masha hte tsi mawan ni shalai garum la lu sai.</p>
+            </div>
+          </article>
+          <article class="story reveal">
+            <div class="story-img"><img src="assets/images/agm-meeting-sm.jpg" alt="Trustees and members at the Annual General Meeting" loading="lazy"><span class="tag">Governance</span></div>
+            <div class="story-body">
+              <h3>AGM 2024/2025</h3>
+              <p>Our Annual General Meeting, held on Saturday 14 June 2025, was a success. Thank you to all members and supporters who attended.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
+    </div>
+
+    <!-- ================= PAGE: About us ================= -->
+    <div class="view" id="about" data-title="About us">
+    <header class="page-banner" style="background-image: url('assets/images/community-registration.jpg')">
+      <div class="container">
+        <p class="kicker kicker-light">About us</p>
+        <h1>Who we are</h1>
+        <p>A UK registered charity founded by the Kachin community in 2009.</p>
+      </div>
+    </header>
+    <!-- ===== Mission band ===== -->
+    <section class="mission">
+      <div class="container mission-inner">
+        <div class="reveal">
+          <p class="kicker kicker-light">Our story</p>
+          <h2>Compassion at the core of everything we do</h2>
+        </div>
+        <div class="mission-text reveal">
+          <p>The Kachin Relief Fund was established in 2009 by the Kachin community in the UK, just as conflict was resuming in Kachin State. We exist to meet the urgent needs of our compatriots back home.</p>
+          <p>Working alongside local NGOs, civil society organisations and religious institutions, we make sure aid reaches the people who need it most, with transparency and accountability for every donation.</p>
+          <ul class="values">
+            <li>Compassion</li>
+            <li>Transparency</li>
+            <li>Accountability</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split split-center">
+        <div class="reveal">
+          <p class="kicker">How we work</p>
+          <h2>Working with local partners</h2>
+          <p>We work alongside local NGOs, civil society organisations and religious institutions in Kachin State. They know the communities, reach the camps and make sure aid gets to the people who need it most.</p>
+          <p>Our trustees and members meet every year at our Annual General Meeting to review our work and plan ahead.</p>
+          <a href="#work" class="btn">See what we do <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="about-photo reveal"><img src="assets/images/agm-meeting.jpg" alt="Trustees and members at a Kachin Relief Fund meeting" loading="lazy"></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ================= PAGE: Contact ================= -->
+    <div class="view" id="contact" data-title="Contact">
+    <header class="page-banner" style="background-image: url('assets/images/family-rice-delivery.jpg')">
+      <div class="container">
+        <p class="kicker kicker-light">Contact</p>
+        <h1>Get in touch</h1>
+        <p>Questions about donating, fundraising, volunteering or our events?</p>
+      </div>
+    </header>
+    <!-- ===== Contact / help panel ===== -->
+    <section class="section">
+      <div class="container split">
+        <div class="reveal">
+          <p class="kicker">Contact details</p>
+          <h2>Send us a message</h2>
+          <p>Questions about donating, fundraising, volunteering or our events? We'd love to hear from you.</p>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:info@kachinrelief.org.uk">info@kachinrelief.org.uk</a></li>
+            <!-- TODO: add phone / postal address once confirmed -->
+          </ul>
+        </div>
+        <form class="contact-form reveal" action="mailto:info@kachinrelief.org.uk" method="post" enctype="text/plain">
+          <!-- For a proper form backend on GitHub Pages, swap the action for Formspree or similar. -->
+          <label class="field"><input type="text" name="name" placeholder=" " required><span>Your name</span></label>
+          <label class="field"><input type="email" name="email" placeholder=" " required><span>Email address</span></label>
+          <label class="field"><textarea name="message" rows="5" placeholder=" " required></textarea><span>How can we help?</span></label>
+          <button type="submit" class="btn">Send message <span class="arrow" aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- ================= PAGE: Donate ================= -->
+    <div class="view" id="donate" data-title="Donate">
     <!-- ===== Donate ===== -->
-    <section class="section donate-section" id="donate">
+    <section class="section donate-section">
       <div class="container donate">
         <div class="reveal">
           <p class="kicker kicker-light">Donate</p>
@@ -325,27 +441,7 @@
       </div>
     </section>
 
-    <!-- ===== Contact / help panel ===== -->
-    <section class="section" id="contact">
-      <div class="container split">
-        <div class="reveal">
-          <p class="kicker">Contact</p>
-          <h2>Need help? Get in touch</h2>
-          <p>Questions about donating, fundraising, volunteering or our events? We'd love to hear from you.</p>
-          <ul class="contact-list">
-            <li><span>Email</span><a href="mailto:info@kachinrelief.org.uk">info@kachinrelief.org.uk</a></li>
-            <!-- TODO: add phone / postal address once confirmed -->
-          </ul>
-        </div>
-        <form class="contact-form reveal" action="mailto:info@kachinrelief.org.uk" method="post" enctype="text/plain">
-          <!-- For a proper form backend on GitHub Pages, swap the action for Formspree or similar. -->
-          <label class="field"><input type="text" name="name" placeholder=" " required><span>Your name</span></label>
-          <label class="field"><input type="email" name="email" placeholder=" " required><span>Email address</span></label>
-          <label class="field"><textarea name="message" rows="5" placeholder=" " required></textarea><span>How can we help?</span></label>
-          <button type="submit" class="btn">Send message <span class="arrow" aria-hidden="true">→</span></button>
-        </form>
-      </div>
-    </section>
+    </div>
 
   </main>
 

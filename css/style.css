@@ -327,6 +327,37 @@ p { margin: 0 0 1em; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; font-size: .85rem; }
 .footer-bottom p { margin: 0; }
 
+/* ---------- Pages (only the chosen page shows) ---------- */
+.js .view { display: none; }
+.js .view.is-active { display: block; animation: pageIn .5s var(--ease); }
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } }
+
+.page-banner {
+  position: relative; isolation: isolate; color: var(--white);
+  background-size: cover; background-position: center;
+  padding: clamp(80px, 11vw, 150px) 0 clamp(56px, 7vw, 90px);
+}
+.page-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0,11,36,.88) 0%, rgba(0,11,36,.6) 55%, rgba(0,11,36,.25)); }
+.page-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--manau); }
+.page-banner h1 { color: var(--white); font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 18ch; }
+.page-banner p:not(.kicker) { font-size: 1.15rem; color: rgba(255,255,255,.9); max-width: 52ch; margin: 0; }
+.view.is-active .page-banner h1, .view.is-active .page-banner p { animation: rise .7s var(--ease) both; }
+.view.is-active .page-banner h1 { animation-delay: .08s; }
+.view.is-active .page-banner p:not(.kicker) { animation-delay: .16s; }
+
+.cta-band { background: var(--red); color: var(--white); padding: clamp(56px, 7vw, 88px) 0; }
+.cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.cta-band h2 { color: var(--white); margin: 0; }
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-white { background: var(--white); border-color: var(--white); color: var(--red); }
+.btn-white:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+.btn-ghost { background: transparent; border-color: rgba(255,255,255,.8); color: var(--white); }
+.btn-ghost:hover { background: var(--white); border-color: var(--white); color: var(--red); box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+.split-center { align-items: center; }
+.about-photo { border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.about-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 1s var(--ease); }
+.about-photo:hover img { transform: scale(1.05); }
+
 /* ---------- Floating buttons ---------- */
 .to-top, .float-donate { position: fixed; z-index: 90; opacity: 0; pointer-events: none; transform: translateY(16px); transition: opacity .3s, transform .3s var(--ease), background .2s; }
 .to-top { right: 20px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; box-shadow: var(--shadow-lg); }
@@ -366,6 +397,8 @@ body.show-floats .to-top, body.show-floats .float-donate { opacity: 1; pointer-e
   .hero-caption { font-size: .82rem; }
 
   .appeal, .mission-inner, .donate, .split, .news-grid, .help-grid { grid-template-columns: 1fr; }
+  .page-banner::before { background: linear-gradient(0deg, rgba(0,11,36,.9), rgba(0,11,36,.55)); }
+  .cta-actions, .cta-actions .btn { width: 100%; }
   .appeal { min-height: 0; }
   .appeal-img { aspect-ratio: 4 / 3; }
   .appeal-flip .appeal-img { order: 0; }

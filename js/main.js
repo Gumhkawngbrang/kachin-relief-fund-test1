@@ -19,23 +19,57 @@ function onScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
   header.classList.toggle('is-scrolled', y > 40);
   if (bar) bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-  document.body.classList.toggle('show-floats', !!hero && y > hero.offsetHeight * 0.8);
-  if (hero && y < hero.offsetHeight * 0.5) $$('.site-nav a.is-current').forEach((a) => a.classList.remove('is-current'));
+  document.body.classList.toggle('show-floats', y > Math.max(hero ? hero.offsetHeight * 0.8 : 0, 400));
 }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* ---------- Highlight the current section in the menu ---------- */
-const navLinks = $$('.site-nav a:not(.btn)');
-if ('IntersectionObserver' in window) {
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      navLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === `#${e.target.id}`));
+/* ---------- Pages: show only the page that was clicked ----------
+   Each <div class="view" id="..."> in index.html is one page.
+   A link to #about shows the About page; a link to something inside a page
+   (for example #gallery) opens that page and scrolls to it. */
+const views = $$('.view');
+const navLinks = $$('.site-nav a');
+const SITE = 'The Kachin Relief Fund';
+function route() {
+  if (!views.length) return;
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id ? document.getElementById(id) : null;
+  let view = target ? (target.classList.contains('view') ? target : target.closest('.view')) : null;
+  if (target && !view) {
+    // a link outside the pages, such as "back to top"
+    if (!views.some((v) => v.classList.contains('is-active'))) views[0].classList.add('is-active');
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    return;
+  }
+  if (!view) view = views[0];
+  const changed = !view.classList.contains('is-active');
+  views.forEach((v) => v.classList.toggle('is-active', v === view));
+  navLinks.forEach((a) => {
+    const on = a.getAttribute('href') === `#${view.id}`;
+    a.classList.toggle('is-current', on && !a.classList.contains('btn'));
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.title = view.id === 'home' ? `${SITE} | Supporting Kachin IDPs` : `${view.dataset.title} | ${SITE}`;
+  if (target && target !== view) {
+    requestAnimationFrame(() => target.scrollIntoView({ behavior: changed || reduceMotion ? 'auto' : 'smooth' }));
+  } else {
+    window.scrollTo({ top: 0, behavior: changed || reduceMotion ? 'auto' : 'smooth' });
+  }
+  if (changed) {
+    // let newly shown parts animate in
+    $$('.reveal', view).forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-visible');
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  navLinks.forEach((a) => { const s = $(a.getAttribute('href')); if (s) spy.observe(s); });
+  }
 }
+addEventListener('hashchange', route);
+// clicking a link to the page you're already on goes back to its top
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+});
+route();
 
 /* ---------- Mobile menu ---------- */
 const toggle = $('.nav-toggle');
