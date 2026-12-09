@@ -303,6 +303,19 @@ if (heroDonate) heroDonate.addEventListener('click', () => {
   setAmount(heroAmount);
 });
 
+/* ---------- Shop filters ---------- */
+const filters = $$('.filter');
+const products = $$('.product');
+filters.forEach((btn) => btn.addEventListener('click', () => {
+  filters.forEach((b) => b.classList.toggle('is-active', b === btn));
+  const f = btn.dataset.filter;
+  products.forEach((p) => {
+    const show = f === 'all' || p.dataset.category === f;
+    p.hidden = !show;
+    if (show) { p.classList.add('is-visible'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); }
+  });
+}));
+
 /* ---------- Footer year ---------- */
 const year = $('#year');
 if (year) year.textContent = new Date().getFullYear();

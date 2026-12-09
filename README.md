@@ -42,6 +42,7 @@ When it works, tick **Enforce HTTPS**.
 - [ ] **Drafted wording**: the Bhamo appeal text and the "More ways you can help" cards (give monthly, fundraise, volunteer) were written for the redesign. Check the charity is happy with them.
 - [ ] **Social media**: add links in the footer (marked TODO) if the charity has pages.
 - [ ] **Event**: replace "Music For Food" (Nov 2025) with the next upcoming event.
+- [ ] **Shop**: replace the sample products, and add delivery and collection details.
 - [ ] **Photo consent**: confirm the charity is happy to publish photos showing children's faces.
 
 ## How the pages work
@@ -49,6 +50,15 @@ The site is one file (`index.html`) split into pages. Each page is a block like
 `<div class="view" id="about" data-title="About us">`, marked with a comment `PAGE: About us`.
 Only the page you click in the menu is shown; its address is `…/#about`, so links can be shared.
 To add a page, copy a whole `view` block, give it a new `id`, and add a menu link to `#that-id`.
+
+## Shop
+The Shop page (`#shop`) lists products as `<article class="product">` blocks in `index.html`.
+The six items there now are **samples**. For each real product:
+1. Put its photo in `assets/shop/` and replace the `product-ph` placeholder with `<img src="assets/shop/photo.jpg" alt="...">`.
+2. Change the name, description, price and `data-category` (cards, gifts or clothing, or add a new filter button).
+3. Make a Square payment link for the item, put it in the button's `href`, change the text to "Buy now",
+   add `target="_blank" rel="noopener"`, and remove `is-disabled`, `aria-disabled` and `tabindex="-1"`.
+4. Remove the "Sample item" badge and the yellow "Preview" notice once all items are real.
 
 ## Changing photos
 - **Big photo slideshow** (top of page): edit the `<div class="hero-slide">` lines in `index.html`. Change the photo in `url(...)` and the caption in `data-caption`.
