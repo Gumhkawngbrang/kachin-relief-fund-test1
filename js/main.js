@@ -165,61 +165,212 @@ if (slides.length) {
   start();
 }
 
-/* ---------- Gallery lightbox ---------- */
+/* ---------- Photo viewer (gallery and news photos) ---------- */
 const lb = $('.lightbox');
-const items = $$('.g-item');
-if (lb && items.length) {
+let openLightbox = () => {};
+if (lb) {
   const img = $('img', lb);
   const cap = $('.lb-caption', lb);
   const count = $('.lb-count', lb);
+  let list = [];
   let idx = 0;
   let lastFocus = null;
-  function open(i) {
-    idx = (i + items.length) % items.length;
-    const it = items[idx];
-    img.src = it.dataset.full;
-    img.alt = $('img', it).alt;
-    cap.textContent = $('span', it).textContent;
-    count.textContent = `${idx + 1} / ${items.length}`;
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    img.src = list[idx].src;
+    img.alt = list[idx].alt || '';
+    cap.textContent = list[idx].caption || '';
+    count.textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
+    $$('.lb-nav', lb).forEach((b) => { b.hidden = list.length < 2; });
     img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
   }
-  function showLb(i) {
+  openLightbox = (photos, i = 0) => {
+    if (!photos.length) return;
+    list = photos;
     lastFocus = document.activeElement;
-    open(i);
+    show(i);
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
     $('.lb-close', lb).focus();
-  }
+  };
   function close() {
     lb.hidden = true;
-    document.body.style.overflow = '';
+    if ($('#post-modal')?.hidden !== false) document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
-  items.forEach((it, i) => it.addEventListener('click', () => showLb(i)));
   $('.lb-close', lb).addEventListener('click', close);
-  $('.lb-prev', lb).addEventListener('click', () => open(idx - 1));
-  $('.lb-next', lb).addEventListener('click', () => open(idx + 1));
+  $('.lb-prev', lb).addEventListener('click', () => show(idx - 1));
+  $('.lb-next', lb).addEventListener('click', () => show(idx + 1));
   lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
   document.addEventListener('keydown', (e) => {
     if (lb.hidden) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') open(idx - 1);
-    if (e.key === 'ArrowRight') open(idx + 1);
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); }
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
     if (e.key === 'Tab') {
-      const f = $$('button', lb);
+      const f = $$('button:not([hidden])', lb);
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
-  });
+  }, true);
   let tx = null;
   lb.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', (e) => {
     if (tx === null) return;
     const dx = e.changedTouches[0].clientX - tx;
-    if (Math.abs(dx) > 40) open(idx + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
     tx = null;
   });
 }
+const galleryItems = $$('.g-item');
+const galleryPhotos = galleryItems.map((it) => ({ src: it.dataset.full, alt: $('img', it).alt, caption: $('span', it).textContent }));
+galleryItems.forEach((it, i) => it.addEventListener('click', () => openLightbox(galleryPhotos, i)));
+
+/* ---------- News: loaded from data/news.json (edited with Pages CMS) ---------- */
+const CATEGORY_LABELS = { emergency: 'Emergency appeal', news: 'News', announcement: 'Announcement', event: 'Event' };
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Pages CMS saves photos as "/assets/news/photo.jpg"; drop the leading "/" so it also works on a github.io sub-address
+const photoUrl = (p) => {
+  const v = String(p || '').trim();
+  if (/^https?:\/\//i.test(v)) return v;
+  return v.replace(/^\/+/, '').replace(/^(\.\.\/)+/, '');
+};
+const fmtDate = (d) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
+  if (!m) return '';
+  return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+const toParagraphs = (t) => esc(t).trim().split(/\n\s*\n/).filter(Boolean)
+  .map((para) => `<p>${para.replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')}</p>`).join('');
+const excerpt = (t, n = 150) => { const one = String(t || '').replace(/\s+/g, ' ').trim(); return one.length > n ? `${one.slice(0, n).replace(/\s+\S*$/, '')}…` : one; };
+
+let posts = [];
+function cardHTML(post, i) {
+  const photo = post.photos[0];
+  const label = CATEGORY_LABELS[post.category] || 'News';
+  const date = fmtDate(post.date);
+  return `<article class="story story-link reveal is-visible${post.category === 'emergency' ? ' story-urgent' : ''}" data-post="${i}" tabindex="0" role="button" aria-label="Read: ${esc(post.title)}">
+    <div class="story-img">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : '<div class="story-ph" aria-hidden="true"></div>'}<span class="tag${post.category === 'emergency' ? ' tag-urgent' : ''}">${esc(label)}</span>${post.photos.length > 1 ? `<span class="photo-count">${post.photos.length} photos</span>` : ''}</div>
+    <div class="story-body">
+      ${date ? `<time class="story-date">${esc(date)}</time>` : ''}
+      <h3>${esc(post.title)}</h3>
+      <p>${esc(excerpt(post.text))}</p>
+      <span class="read-more">Read more</span>
+    </div>
+  </article>`;
+}
+function bindCards(root) {
+  $$('.story-link', root).forEach((el) => {
+    const open = () => openPost(posts[Number(el.dataset.post)]);
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+}
+
+const modal = $('#post-modal');
+let modalReturn = null;
+function openPost(post) {
+  if (!modal || !post) return;
+  modalReturn = document.activeElement;
+  const photos = post.photos.map((src) => ({ src, alt: post.title, caption: post.title }));
+  $('.post-hero', modal).innerHTML = post.photos[0] ? `<button type="button" class="post-hero-btn" aria-label="View photo full size"><img src="${esc(post.photos[0])}" alt=""></button>` : '';
+  const tag = $('.post-meta .tag', modal);
+  tag.textContent = CATEGORY_LABELS[post.category] || 'News';
+  tag.classList.toggle('tag-urgent', post.category === 'emergency');
+  $('.post-meta time', modal).textContent = fmtDate(post.date);
+  $('#post-title').textContent = post.title;
+  $('.post-text', modal).innerHTML = toParagraphs(post.text);
+  const kac = $('.post-kachin', modal);
+  kac.innerHTML = post.text_kachin ? toParagraphs(post.text_kachin) : '';
+  kac.hidden = !post.text_kachin;
+  const thumbs = $('.post-photos', modal);
+  thumbs.innerHTML = post.photos.length > 1 ? post.photos.map((src, i) => `<button type="button" data-i="${i}" aria-label="View photo ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('') : '';
+  $$('button', thumbs).forEach((b) => b.addEventListener('click', () => openLightbox(photos, Number(b.dataset.i))));
+  const hero = $('.post-hero-btn', modal);
+  if (hero) hero.addEventListener('click', () => openLightbox(photos, 0));
+  modal.hidden = false;
+  modal.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  $('.post-close', modal).focus();
+}
+function closePost() {
+  modal.hidden = true;
+  document.body.style.overflow = '';
+  if (modalReturn) modalReturn.focus();
+}
+if (modal) {
+  $('.post-close', modal).addEventListener('click', closePost);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closePost(); });
+  $('.post-donate', modal).addEventListener('click', () => { modal.hidden = true; document.body.style.overflow = ''; });
+  document.addEventListener('keydown', (e) => { if (!modal.hidden && e.key === 'Escape') closePost(); });
+}
+
+async function loadNews() {
+  let data;
+  try {
+    const res = await fetch('data/news.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (err) {
+    return; // keep the stories written into the page
+  }
+  if (!Array.isArray(data)) return;
+  posts = data
+    .filter((p) => p && !p.draft && String(p.title || '').trim())
+    .map((p, order) => ({
+      title: String(p.title).trim(),
+      date: p.date || '',
+      category: p.category || 'news',
+      alert: !!p.alert,
+      photos: (Array.isArray(p.photos) ? p.photos : (p.photos ? [p.photos] : [])).map(photoUrl).filter(Boolean),
+      text: p.text || '',
+      text_kachin: p.text_kachin || '',
+      order,
+    }))
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.order - b.order);
+  // posts with a date first (newest first), undated posts after, in the order they were added
+  posts.sort((a, b) => (!!b.date - !!a.date));
+
+  const list = $('#news-list');
+  const more = $('#news-more');
+  const PAGE = 9;
+  let shown = PAGE;
+  function renderList() {
+    list.innerHTML = posts.length ? posts.slice(0, shown).map((p) => cardHTML(p, posts.indexOf(p))).join('') : '<p class="empty-news">No news yet. Check back soon.</p>';
+    bindCards(list);
+    if (more) more.hidden = posts.length <= shown;
+  }
+  if (list) {
+    renderList();
+    if (more) more.addEventListener('click', () => { shown += PAGE; renderList(); });
+  }
+
+  const homeNews = $('#home-news');
+  const homeList = $('#home-news-list');
+  if (homeNews && homeList && posts.length) {
+    homeList.innerHTML = posts.slice(0, 3).map((p, i) => cardHTML(p, i)).join('');
+    bindCards(homeList);
+    homeNews.hidden = false;
+  }
+
+  const urgent = posts.find((p) => p.alert);
+  const bar = $('#alert-bar');
+  if (urgent && bar) {
+    const key = `krf-alert-${urgent.title}-${urgent.date}`;
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(key) === '1'; } catch (e) { /* storage unavailable */ }
+    if (!dismissed) {
+      $('#alert-link').innerHTML = `${esc(urgent.title)} <span aria-hidden="true">→</span>`;
+      $('#alert-link').addEventListener('click', () => openPost(urgent));
+      $('#alert-close').addEventListener('click', () => {
+        bar.hidden = true;
+        try { sessionStorage.setItem(key, '1'); } catch (e) { /* storage unavailable */ }
+      });
+      bar.hidden = false;
+    }
+  }
+}
+loadNews();
 
 /* ---------- Supporter quotes rotate ---------- */
 const quotes = $$('.quote');

@@ -1,0 +1,37 @@
+# How to post news on the website
+
+No coding needed. You fill in a form and press **Save**. The post appears on the website about 1–2 minutes later.
+
+## First time only
+1. Open **https://app.pagescms.org**.
+2. Sign in. Managers who were invited by email: use the link in the invitation email.
+   (The site owner signs in with GitHub.)
+3. Choose the **kachin-relief-fund-test1** project.
+
+## Post a news story or announcement
+1. In the menu on the left, click **News and announcements**.
+2. Click **Add an item** (at the bottom of the list).
+3. Fill in:
+   - **Headline**: short and clear, e.g. "Emergency appeal for families in Bhamo".
+   - **Date**: the date of the news. Newest posts show first.
+   - **Category**: Emergency appeal, News, Announcement or Event.
+   - **Photos**: click to upload from your phone or computer (up to 10). The first photo is the main picture.
+     Large photos are shrunk automatically and their location data is removed.
+   - **Story**: the text. Leave an empty line between paragraphs. Web links become clickable.
+   - **Story in Jinghpaw**: optional.
+4. Click **Save**.
+
+## Urgent appeals
+Tick **Show as an alert banner at the top of the website** to show a red "URGENT" bar on every page.
+When the appeal is over, open the post, untick it, and click **Save**.
+
+## Edit, hide or delete a post
+- **Edit**: open the post, change it, click **Save**.
+- **Hide without deleting**: tick **Hide this post (draft)** and click **Save**.
+- **Delete**: remove the item from the list and click **Save**.
+
+Every change is saved in the website's history, so mistakes can always be undone.
+
+## Before you post
+- Check the charity is happy to publish the photos, especially photos of children.
+- Don't include people's home addresses or other private details.

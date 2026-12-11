@@ -1,0 +1,66 @@
+# Pages CMS settings: https://app.pagescms.org
+# This file decides what managers see when they post news. It does not change how the site looks.
+
+media:
+  - name: news
+    label: News photos
+    input: assets/news
+    output: /assets/news
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: news
+    label: News and announcements
+    icon: News01
+    type: file
+    path: data/news.json
+    list: true
+    fields:
+      - name: title
+        label: Headline
+        type: string
+        required: true
+        description: A short headline, e.g. "Emergency appeal for families in Bhamo".
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+        description: Newest posts are shown first.
+      - name: category
+        label: Category
+        type: select
+        default: news
+        options:
+          values:
+            - { value: emergency, label: Emergency appeal }
+            - { value: news, label: News }
+            - { value: announcement, label: Announcement }
+            - { value: event, label: Event }
+      - name: alert
+        label: Show as an alert banner at the top of the website
+        type: boolean
+        default: false
+        description: Use for urgent appeals. Untick it when the appeal is over.
+      - name: photos
+        label: Photos
+        type: image
+        description: Add up to 10 photos. The first photo is the main picture.
+        options:
+          media: news
+          multiple: { max: 10 }
+          maxsize: 15MB
+      - name: text
+        label: Story
+        type: text
+        required: true
+        description: Leave an empty line between paragraphs. Web links become clickable.
+      - name: text_kachin
+        label: Story in Jinghpaw (optional)
+        type: text
+      - name: draft
+        label: Hide this post (draft)
+        type: boolean
+        default: false
+        description: Tick to save without showing it on the website.

@@ -57,6 +57,15 @@
     </div>
   </header>
 
+  <!-- Alert banner: filled in automatically from posts marked "Show as an alert banner" -->
+  <div class="alert-bar" id="alert-bar" role="region" aria-label="Urgent announcement" hidden>
+    <div class="container alert-inner">
+      <span class="alert-label">Urgent</span>
+      <button type="button" class="alert-link" id="alert-link"></button>
+      <button type="button" class="alert-close" id="alert-close" aria-label="Hide this announcement">×</button>
+    </div>
+  </div>
+
   <main id="main">
 
     <!-- ================= PAGE: Home ================= -->
@@ -138,6 +147,20 @@
           <blockquote class="quote">“Their impact is undeniable, transforming lives and communities with their unwavering commitment.”</blockquote>
         </div>
         <div class="quote-dots" role="group" aria-label="Choose quote"></div>
+      </div>
+    </section>
+
+    <!-- ===== Latest news (filled in automatically from data/news.json) ===== -->
+    <section class="section section-grey" id="home-news" hidden>
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="kicker">Latest news</p>
+            <h2>News and announcements</h2>
+          </div>
+          <a href="#news" class="btn btn-outline">All news <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="news-grid" id="home-news-list"></div>
       </div>
     </section>
 
@@ -454,8 +477,9 @@
           <p class="kicker">Latest news</p>
           <h2>Stories from the field</h2>
         </div>
-        <div class="news-grid">
-          <!-- TODO: check each news photo matches its story, or swap it for the right one -->
+        <!-- Posts are loaded from data/news.json (edited with Pages CMS).
+             The three stories below only show if that file can't be loaded. -->
+        <div class="news-grid" id="news-list">
           <article class="story reveal">
             <div class="story-img"><img src="assets/images/volunteers-packing-food-sm.jpg" alt="Volunteers preparing supplies" loading="lazy"><span class="tag">Medical aid</span></div>
             <div class="story-body">
@@ -480,6 +504,7 @@
             </div>
           </article>
         </div>
+        <div class="more-wrap"><button type="button" class="btn btn-outline" id="news-more" hidden>Show more news</button></div>
       </div>
     </section>
 
@@ -771,6 +796,22 @@
 
   <a href="#donate" class="float-donate">Donate</a>
   <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></a>
+
+  <!-- Full news post (opens when a story is clicked) -->
+  <div class="post-modal" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-title" hidden>
+    <article class="post-sheet">
+      <button class="post-close" type="button" aria-label="Close">×</button>
+      <div class="post-hero"></div>
+      <div class="post-content">
+        <div class="post-meta"><span class="tag tag-inline"></span><time></time></div>
+        <h2 id="post-title"></h2>
+        <div class="post-text"></div>
+        <div class="post-kachin jinghpaw" lang="kac"></div>
+        <div class="post-photos"></div>
+        <a href="#donate" class="btn post-donate">Donate now <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
 
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
     <button class="lb-close" type="button" aria-label="Close">×</button>
