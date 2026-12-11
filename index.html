@@ -660,13 +660,23 @@
             <!-- TODO: add postal address once confirmed -->
           </ul>
         </div>
-        <form class="contact-form reveal" action="mailto:info@kachinrelief.org.uk" method="post" enctype="text/plain">
-          <!-- For a proper form backend on GitHub Pages, swap the action for Formspree or similar. -->
-          <label class="field"><input type="text" name="name" placeholder=" " required><span>Your name</span></label>
-          <label class="field"><input type="email" name="email" placeholder=" " required><span>Email address</span></label>
+        <form class="contact-form reveal" id="contact-form" action="mailto:info@kachinrelief.org.uk" method="post" enctype="text/plain" novalidate>
+          <!-- Messages are sent by the form service set in FORM_ENDPOINT in js/main.js.
+               Until that is set, the form falls back to opening the visitor's email app. -->
+          <label class="field"><input type="text" name="name" placeholder=" " required autocomplete="name"><span>Your name</span></label>
+          <label class="field"><input type="email" name="email" placeholder=" " required autocomplete="email"><span>Email address</span></label>
           <label class="field"><textarea name="message" rows="5" placeholder=" " required></textarea><span>How can we help?</span></label>
+          <!-- Spam trap: real people never see or fill this field -->
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-error" role="alert" hidden></p>
           <button type="submit" class="btn">Send message <span class="arrow" aria-hidden="true">→</span></button>
         </form>
+        <div class="form-thanks" id="form-thanks" role="status" tabindex="-1" hidden>
+          <span class="thanks-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.5 16.2-4-4 1.4-1.4 2.6 2.6 7-7 1.4 1.4-8.4 8.4Z"/></svg></span>
+          <h3>Thank you, your message has been sent</h3>
+          <p>We'll get back to you as soon as we can, usually by email.</p>
+          <button type="button" class="btn btn-outline btn-small" id="send-another">Send another message</button>
+        </div>
       </div>
     </section>
 

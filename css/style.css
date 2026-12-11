@@ -30,6 +30,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { max-width: 100%; display: block; }
@@ -321,6 +322,19 @@ p { margin: 0 0 1em; }
 .field span { position: absolute; left: 16px; top: 15px; color: var(--muted); pointer-events: none; transition: transform .25s var(--ease), color .25s; transform-origin: left; }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(200,16,46,.12); }
 .field input:focus + span, .field textarea:focus + span, .field input:not(:placeholder-shown) + span, .field textarea:not(:placeholder-shown) + span { transform: translateY(-11px) scale(.78); color: var(--red); }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.field.invalid input, .field.invalid textarea { border-color: var(--red); background: #fff5f6; }
+.form-error { margin: 0; padding: 10px 14px; border-radius: var(--radius); background: #fff5f6; color: var(--red-dark); font-weight: 600; font-size: .95rem; }
+.contact-form .btn[disabled] { opacity: .7; cursor: wait; transform: none; box-shadow: none; }
+.spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.5); border-top-color: var(--white); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.form-thanks { background: var(--grey); padding: 40px 32px; border-radius: 10px; text-align: center; animation: pageIn .5s var(--ease); outline: none; }
+.form-thanks h3 { font-size: 1.5rem; margin-top: 16px; }
+.form-thanks p { color: var(--muted); }
+.thanks-icon { width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: var(--green); animation: popIn .6s var(--ease); }
+.thanks-icon svg { width: 40px; height: 40px; fill: var(--white); }
+@keyframes popIn { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy-deep); color: rgba(255,255,255,.78); padding: 64px 0 28px; font-size: .95rem; position: relative; }

@@ -37,7 +37,7 @@ When it works, tick **Enforce HTTPS**.
 - [ ] **Donation impact lines** in `js/main.js` (£10 / £25 / £50 / £100) are illustrative. Confirm wording with the charity.
 - [ ] **Contact details**: phone number added (07944 240774). Add a postal address if the charity wants one shown.
 - [ ] **Trustee photos**: the About us page shows initials. To add photos, put them in `assets/team/` and follow the comment on each card.
-- [ ] **Contact form**: GitHub Pages can't process forms; it currently opens the visitor's email app. For a real form, use [Formspree](https://formspree.io) and replace the form `action`.
+- [ ] **Contact form**: sign up at [Formspree](https://formspree.io), create a form, and paste its address into `FORM_ENDPOINT` in `js/main.js` (e.g. `'https://formspree.io/f/abcd1234'`). Messages then go straight to the charity's inbox and visitors see a thank-you message. Until then the form opens the visitor's email app.
 - [ ] **News photos**: check each news story's photo matches the story.
 - [ ] **Drafted wording**: the Bhamo appeal text and the "More ways you can help" cards (give monthly, fundraise, volunteer) were written for the redesign. Check the charity is happy with them.
 - [ ] **Social media**: add links in the footer (marked TODO) if the charity has pages.

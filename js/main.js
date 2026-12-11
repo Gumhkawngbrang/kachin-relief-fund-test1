@@ -316,6 +316,59 @@ filters.forEach((btn) => btn.addEventListener('click', () => {
   });
 }));
 
+/* ---------- Contact form ----------
+   To receive messages in the charity's inbox, sign up at formspree.io, create a form,
+   and paste its address below, e.g. 'https://formspree.io/f/abcd1234'.
+   While it is empty, the form opens the visitor's email app instead (the old behaviour). */
+const FORM_ENDPOINT = '';
+const form = $('#contact-form');
+const thanks = $('#form-thanks');
+if (form) {
+  const errorBox = $('.form-error', form);
+  const submitBtn = $('button[type="submit"]', form);
+  const btnHTML = submitBtn.innerHTML;
+  const showError = (msg) => { errorBox.textContent = msg; errorBox.hidden = false; };
+
+  function validate() {
+    let ok = true;
+    $$('.field', form).forEach((f) => {
+      const input = $('input, textarea', f);
+      const valid = input.checkValidity() && input.value.trim() !== '';
+      f.classList.toggle('invalid', !valid);
+      if (!valid && ok) { input.focus(); ok = false; }
+    });
+    return ok;
+  }
+  $$('.field input, .field textarea', form).forEach((el) =>
+    el.addEventListener('input', () => el.closest('.field').classList.remove('invalid')));
+
+  form.addEventListener('submit', async (e) => {
+    errorBox.hidden = true;
+    if (!validate()) { e.preventDefault(); showError('Please fill in your name, a valid email address and your message.'); return; }
+    if (!FORM_ENDPOINT) return; // no form service yet: let the browser open the email app
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Sending…';
+    try {
+      const data = new FormData(form);
+      data.append('_subject', `Website message from ${data.get('name')}`);
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`Status ${res.status}`);
+      form.reset();
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.focus();
+    } catch (err) {
+      showError('Sorry, your message could not be sent. Please try again, or email us at info@kachinrelief.org.uk.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = btnHTML;
+    }
+  });
+  const again = $('#send-another');
+  if (again) again.addEventListener('click', () => { thanks.hidden = true; form.hidden = false; $('input', form).focus(); });
+}
+
 /* ---------- Footer year ---------- */
 const year = $('#year');
 if (year) year.textContent = new Date().getFullYear();
