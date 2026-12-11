@@ -14,7 +14,8 @@ No coding needed. You fill in a form and press **Save**. The post appears on the
 3. Fill in:
    - **Headline**: short and clear, e.g. "Emergency appeal for families in Bhamo".
    - **Date**: the date of the news. Newest posts show first.
-   - **Category**: Emergency appeal, News, Announcement or Event.
+   - **Category**: Emergency appeal, News, Campaign, Announcement or Event.
+     Posts in **Campaign** (and Emergency appeal) also appear on the **What we do → Campaigns** page.
    - **Photos**: click to upload from your phone or computer (up to 10). The first photo is the main picture.
      Large photos are shrunk automatically and their location data is removed.
    - **Story**: the text. Leave an empty line between paragraphs. Web links become clickable.
@@ -24,6 +25,12 @@ No coding needed. You fill in a form and press **Save**. The post appears on the
 ## Urgent appeals
 Tick **Show as an alert banner at the top of the website** to show a red "URGENT" bar on every page.
 When the appeal is over, open the post, untick it, and click **Save**.
+
+## Add a report (annual report, accounts, project report)
+1. In the menu on the left, click **Reports**, then **New report**.
+2. Fill in the title (e.g. "Annual Report, year ending 31 August 2025"), the year and the type.
+3. Under **Upload the PDF**, upload the report file.
+4. Click **Save**. It appears on **What we do → Reports** about 1–2 minutes later, newest first.
 
 ## Edit, hide or delete a post
 - **Edit**: click the post in the list, change it, click **Save**.

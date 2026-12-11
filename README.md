@@ -42,12 +42,16 @@ When it works, tick **Enforce HTTPS**.
 - [ ] **Drafted wording**: the Bhamo appeal text and the "More ways you can help" cards (give monthly, fundraise, volunteer) were written for the redesign. Check the charity is happy with them.
 - [ ] **Social media**: add links in the footer (marked TODO) if the charity has pages.
 - [ ] **Event**: replace "Music For Food" (Nov 2025) with the next upcoming event.
+- [ ] **Reports**: the two reports still link to PDFs on the old WordPress site. Upload the PDFs through Pages CMS (Reports) before the old site is switched off.
+- [ ] **Campaign photos**: the raffle, Lashio and karate campaigns have no photos yet; add them in Pages CMS.
 - [ ] **Shop**: replace the sample products, and add delivery and collection details.
 - [ ] **Photo consent**: confirm the charity is happy to publish photos showing children's faces.
 
 ## Posting news (no coding)
 News is edited with **Pages CMS** (app.pagescms.org). Each post is its own file in `content/news/`; photos go in `assets/news/`.
 `data/news.json` (what the website reads) is rebuilt automatically from `content/news/`: don't edit it by hand.
+Posts with the category **Campaign** or **Emergency appeal** also show on the Campaigns page.
+Reports are in `content/reports/` (PDFs in `assets/reports/`) and are collected into `data/reports.json` the same way.
 See **POSTING-NEWS.md** for the step-by-step guide for managers. The form is set up in `.pages.yml`.
 - The News page and the home page "Latest news" load posts automatically, newest first.
 - A post with "Show as an alert banner" ticked shows a red URGENT bar on every page.

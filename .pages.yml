@@ -9,6 +9,12 @@ media:
     output: /assets/news
     extensions: [jpg, jpeg, png, webp]
     rename: safe
+  - name: reports
+    label: Report files
+    input: assets/reports
+    output: /assets/reports
+    extensions: [pdf]
+    rename: safe
 
 content:
   - name: news
@@ -49,6 +55,7 @@ content:
           values:
             - { value: emergency, label: Emergency appeal }
             - { value: news, label: News }
+            - { value: campaign, label: Campaign }
             - { value: announcement, label: Announcement }
             - { value: event, label: Event }
       - name: alert
@@ -77,3 +84,56 @@ content:
         type: boolean
         default: false
         description: Tick to save without showing it on the website.
+
+  - name: reports
+    label: Reports
+    icon: File01
+    type: collection
+    path: content/reports
+    format: json
+    filename: '{year}-{primary}.json'
+    subfolders: false
+    create:
+      label: New report
+    view:
+      fields: [title, year, type]
+      primary: title
+      sort: [year, title]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: title
+        label: Report title
+        type: string
+        required: true
+        description: e.g. "Annual Report, year ending 31 August 2025".
+      - name: year
+        label: Year
+        type: string
+        required: true
+        description: e.g. 2025
+      - name: type
+        label: Type
+        type: select
+        default: annual
+        options:
+          values:
+            - { value: annual, label: Annual report }
+            - { value: accounts, label: Accounts }
+            - { value: project, label: Project report }
+            - { value: other, label: Other }
+      - name: description
+        label: Short description (optional)
+        type: text
+      - name: file
+        label: Upload the PDF
+        type: file
+        description: Upload the report as a PDF.
+        options:
+          media: reports
+          maxsize: 25MB
+      - name: link
+        label: Or a link to the report (optional)
+        type: string
+        description: Only if the report is stored somewhere else. An uploaded PDF is used first.

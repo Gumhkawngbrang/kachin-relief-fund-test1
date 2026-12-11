@@ -46,10 +46,13 @@ function route() {
   const changed = !view.classList.contains('is-active');
   views.forEach((v) => v.classList.toggle('is-active', v === view));
   navLinks.forEach((a) => {
-    const on = a.getAttribute('href') === `#${view.id}`;
+    const on = a.getAttribute('href') === `#${view.id}` && !a.classList.contains('nav-parent');
     a.classList.toggle('is-current', on && !a.classList.contains('btn'));
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  const parent = $('.nav-parent');
+  if (parent) parent.classList.toggle('is-current', ['work', 'campaigns', 'reports'].includes(view.id));
+  $$('.has-sub.open').forEach((el) => el.classList.remove('open'));
   document.title = view.id === 'home' ? `${SITE} | Supporting Kachin IDPs` : `${view.dataset.title} | ${SITE}`;
   if (target && target !== view) {
     requestAnimationFrame(() => target.scrollIntoView({ behavior: changed || reduceMotion ? 'auto' : 'smooth' }));
@@ -227,7 +230,7 @@ const galleryPhotos = galleryItems.map((it) => ({ src: it.dataset.full, alt: $('
 galleryItems.forEach((it, i) => it.addEventListener('click', () => openLightbox(galleryPhotos, i)));
 
 /* ---------- News: loaded from data/news.json (edited with Pages CMS) ---------- */
-const CATEGORY_LABELS = { emergency: 'Emergency appeal', news: 'News', announcement: 'Announcement', event: 'Event' };
+const CATEGORY_LABELS = { emergency: 'Emergency appeal', news: 'News', campaign: 'Campaign', announcement: 'Announcement', event: 'Event' };
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Pages CMS saves photos as "/assets/news/photo.jpg"; drop the leading "/" so it also works on a github.io sub-address
 const photoUrl = (p) => {
@@ -250,7 +253,7 @@ function cardHTML(post, i) {
   const label = CATEGORY_LABELS[post.category] || 'News';
   const date = fmtDate(post.date);
   return `<article class="story story-link reveal is-visible${post.category === 'emergency' ? ' story-urgent' : ''}" data-post="${i}" tabindex="0" role="button" aria-label="Read: ${esc(post.title)}">
-    <div class="story-img">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : '<div class="story-ph" aria-hidden="true"></div>'}<span class="tag${post.category === 'emergency' ? ' tag-urgent' : ''}">${esc(label)}</span>${post.photos.length > 1 ? `<span class="photo-count">${post.photos.length} photos</span>` : ''}</div>
+    <div class="story-img">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : '<div class="story-ph" aria-hidden="true"><img src="assets/logo-light.png" alt=""></div>'}<span class="tag${post.category === 'emergency' ? ' tag-urgent' : ''}">${esc(label)}</span>${post.photos.length > 1 ? `<span class="photo-count">${post.photos.length} photos</span>` : ''}</div>
     <div class="story-body">
       ${date ? `<time class="story-date">${esc(date)}</time>` : ''}
       <h3>${esc(post.title)}</h3>
@@ -312,7 +315,9 @@ async function loadNews() {
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
   } catch (err) {
-    return; // keep the stories written into the page
+    const cl = $('#campaign-list');
+    if (cl) cl.innerHTML = '<p class="empty-news">Campaigns couldn\'t be loaded just now. Please refresh the page.</p>';
+    return; // keep the stories written into the News page
   }
   if (!Array.isArray(data)) return;
   posts = data
@@ -345,6 +350,13 @@ async function loadNews() {
     if (more) more.addEventListener('click', () => { shown += PAGE; renderList(); });
   }
 
+  const campaignList = $('#campaign-list');
+  if (campaignList) {
+    const camps = posts.filter((p) => p.category === 'campaign' || p.category === 'emergency');
+    campaignList.innerHTML = camps.length ? camps.map((p) => cardHTML(p, posts.indexOf(p))).join('') : '<p class="empty-news">No campaigns yet. Check back soon.</p>';
+    bindCards(campaignList);
+  }
+
   const homeNews = $('#home-news');
   const homeList = $('#home-news-list');
   if (homeNews && homeList && posts.length) {
@@ -371,6 +383,49 @@ async function loadNews() {
   }
 }
 loadNews();
+
+/* ---------- Reports: loaded from data/reports.json (edited with Pages CMS) ---------- */
+const REPORT_TYPES = { annual: 'Annual report', accounts: 'Accounts', project: 'Project report', other: 'Report' };
+async function loadReports() {
+  const box = $('#report-list');
+  if (!box) return;
+  let data;
+  try {
+    const res = await fetch('data/reports.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (err) {
+    box.innerHTML = '<p class="empty-news">Reports couldn\'t be loaded just now. Please refresh the page.</p>';
+    return;
+  }
+  if (!Array.isArray(data) || !data.length) { box.innerHTML = '<p class="empty-news">No reports yet.</p>'; return; }
+  box.innerHTML = data.map((r) => {
+    const url = photoUrl(r.url);
+    const isPdf = /\.pdf($|\?)/i.test(url);
+    return `<article class="report reveal is-visible">
+      <span class="report-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6V2Zm7 1.5V9h5.5L13 3.5ZM8 13h8v1.5H8V13Zm0 3h8v1.5H8V16Z"/></svg>${isPdf ? '<b>PDF</b>' : ''}</span>
+      <div class="report-body">
+        <p class="report-meta">${esc([REPORT_TYPES[r.type] || 'Report', r.year].filter(Boolean).join(' · '))}</p>
+        <h3>${esc(r.title)}</h3>
+        ${r.description ? `<p>${esc(r.description)}</p>` : ''}
+      </div>
+      <a class="btn btn-small" href="${esc(url)}" target="_blank" rel="noopener">${isPdf ? 'Download' : 'Open'} <span class="arrow" aria-hidden="true">↓</span><span class="sr-only"> ${esc(r.title)} (opens in a new tab)</span></a>
+    </article>`;
+  }).join('');
+}
+loadReports();
+
+/* ---------- "What we do" drop-down on touch screens ---------- */
+const subParent = $('.nav-parent');
+if (subParent) {
+  subParent.addEventListener('click', (e) => {
+    const item = subParent.closest('.has-sub');
+    const wide = window.matchMedia('(min-width: 861px)').matches;
+    const touch = window.matchMedia('(hover: none)').matches;
+    if (wide && touch && !item.classList.contains('open')) { e.preventDefault(); item.classList.add('open'); }
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.has-sub')) $$('.has-sub.open').forEach((el) => el.classList.remove('open')); });
+}
 
 /* ---------- Supporter quotes rotate ---------- */
 const quotes = $$('.quote');

@@ -6,7 +6,7 @@ name: Update news
 on:
   push:
     branches: [main]
-    paths: ['content/news/**', 'assets/news/**', 'scripts/build-news.py']
+    paths: ['content/news/**', 'assets/news/**', 'content/reports/**', 'scripts/build-news.py']
   workflow_dispatch:
 
 permissions:
@@ -38,15 +38,15 @@ jobs:
             fi
           done
 
-      - name: Build the news list
+      - name: Build the news and reports lists
         run: python3 scripts/build-news.py
 
       - name: Save changes
         run: |
-          if [ -n "$(git status --porcelain assets/news data/news.json)" ]; then
+          if [ -n "$(git status --porcelain assets/news data/news.json data/reports.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/news data/news.json
+            git add assets/news data/news.json data/reports.json
             git commit -m "Update news list and optimise photos"
             git pull --rebase origin main
             git push

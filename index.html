@@ -46,7 +46,14 @@
       </button>
       <nav id="site-nav" class="site-nav">
         <a href="#home">Home</a>
-        <a href="#work">What we do</a>
+        <div class="nav-item has-sub">
+          <a href="#work" class="nav-parent">What we do <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+          <div class="sub-menu" aria-label="What we do">
+            <a href="#work">Our work</a>
+            <a href="#campaigns">Campaigns</a>
+            <a href="#reports">Reports</a>
+          </div>
+        </div>
         <a href="#help">Get involved</a>
         <a href="#shop">Shop</a>
         <a href="#news">News</a>
@@ -253,6 +260,54 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- ================= PAGE: Campaigns ================= -->
+    <div class="view" id="campaigns" data-title="Campaigns">
+    <header class="page-banner" style="background-image: url('assets/images/rice-delivery-banner.jpg')">
+      <div class="container">
+        <p class="kicker kicker-light">What we do</p>
+        <h1>Campaigns</h1>
+        <p>Our appeals and fundraising campaigns, and the help they have delivered to families in Kachin State.</p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="container">
+        <!-- Campaigns are news posts with the category "Campaign" (posted with Pages CMS) -->
+        <div class="news-grid" id="campaign-list">
+          <p class="empty-news">Loading campaigns…</p>
+        </div>
+      </div>
+    </section>
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <h2>Support our next campaign</h2>
+        <div class="cta-actions">
+          <a href="#donate" class="btn btn-big btn-white">Donate now <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#help" class="btn btn-big btn-ghost">Fundraise with us</a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ================= PAGE: Reports ================= -->
+    <div class="view" id="reports" data-title="Reports">
+    <header class="page-banner" style="background-image: url('assets/images/agm-meeting.jpg')">
+      <div class="container">
+        <p class="kicker kicker-light">What we do</p>
+        <h1>Reports</h1>
+        <p>Our annual reports and project reports, so you can see how your donations are used.</p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="container">
+        <!-- Reports are added with Pages CMS ("Reports" in the menu there) -->
+        <div class="report-list" id="report-list">
+          <p class="empty-news">Loading reports…</p>
+        </div>
+        <p class="report-note reveal">Looking for an older report or our accounts? <a href="#contact">Contact us</a>. You can also find our filed accounts on the Charity Commission's register (charity number 1148586).</p>
+      </div>
+    </section>
     </div>
 
     <!-- ================= PAGE: Get involved ================= -->
@@ -774,6 +829,8 @@
           <li><a href="#about">Who we are</a></li>
           <li><a href="#team">Our trustees</a></li>
           <li><a href="#work">What we do</a></li>
+          <li><a href="#campaigns">Campaigns</a></li>
+          <li><a href="#reports">Reports</a></li>
           <li><a href="#news">News</a></li>
           <li><a href="#gallery">Gallery</a></li>
         </ul>

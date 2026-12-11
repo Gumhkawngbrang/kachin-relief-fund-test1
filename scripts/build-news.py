@@ -1,8 +1,9 @@
-"""Collect the news posts in content/news/ into data/news.json for the website.
+"""Collect news posts (content/news/) into data/news.json and reports (content/reports/)
+into data/reports.json for the website.
 
 Each post is its own file (made by Pages CMS). The website reads data/news.json.
 Runs automatically on GitHub (see .github/workflows/update-news.yml).
-Don't edit data/news.json by hand: it is rebuilt from content/news/ every time.
+Don't edit data/news.json or data/reports.json by hand: they are rebuilt every time.
 """
 import json
 import pathlib
@@ -43,3 +44,31 @@ posts.sort(key=lambda p: (p["date"] != "", p["date"]), reverse=True)
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(posts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(f"Wrote {len(posts)} posts to {out.relative_to(root)}")
+
+# ---------- Reports ----------
+rsrc = root / "content" / "reports"
+rout = root / "data" / "reports.json"
+reports = []
+for f in sorted(rsrc.glob("*.json")):
+    try:
+        r = json.loads(f.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"Skipping {f.name}: {e}", file=sys.stderr)
+        continue
+    if not isinstance(r, dict) or not str(r.get("title", "")).strip():
+        continue
+    url = str(r.get("file") or "").strip() or str(r.get("link") or "").strip()
+    if not url:
+        print(f"Skipping {f.name}: no file or link", file=sys.stderr)
+        continue
+    reports.append({
+        "title": str(r.get("title", "")).strip(),
+        "year": str(r.get("year") or "").strip(),
+        "type": r.get("type") or "other",
+        "description": r.get("description") or "",
+        "url": url,
+        "file": f.name,
+    })
+reports.sort(key=lambda r: (r["year"], r["title"]), reverse=True)
+rout.write_text(json.dumps(reports, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+print(f"Wrote {len(reports)} reports to {rout.relative_to(root)}")
