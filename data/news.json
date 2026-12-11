@@ -10,7 +10,7 @@
     ],
     "text": "This is the test news ",
     "text_kachin": "N dai gaw test re ai ",
-    "file": "2026-12-11-test-news.json"
+    "file": "news/2026-12-11-test-news.json"
   },
   {
     "title": "Christmas raffle tickets",
@@ -21,7 +21,7 @@
     "photos": [],
     "text": "Support internally displaced people in Kachinland by buying a ticket for our Christmas raffle. The prizes come straight from Kachinland and make unique Christmas gifts.\n\nTickets are selling fast. To buy tickets, contact Ah Htang on +44 7920 826694.",
     "text_kachin": "",
-    "file": "2026-11-28-christmas-raffle-tickets.json"
+    "file": "campaigns/2026-11-28-christmas-raffle-tickets.json"
   },
   {
     "title": "AGM 2024/2025",
@@ -34,7 +34,7 @@
     ],
     "text": "Our Annual General Meeting, held on Saturday 14 June 2025, was a success. Thank you to all members and supporters who attended.",
     "text_kachin": "",
-    "file": "2025-06-14-agm-2024-2025.json"
+    "file": "news/2025-06-14-agm-2024-2025.json"
   },
   {
     "title": "Lashio region",
@@ -45,7 +45,7 @@
     "photos": [],
     "text": "With the help of Rev. LL Zau Raw and local people, we delivered essential provisions to families struggling to get by during the armed conflict in the Lashio region.\n\nThank you to everyone who contributed.",
     "text_kachin": "",
-    "file": "2024-09-20-lashio-region.json"
+    "file": "campaigns/2024-09-20-lashio-region.json"
   },
   {
     "title": "Food and medicine for flood-affected communities",
@@ -58,7 +58,7 @@
     ],
     "text": "KRF delivered essential food and medicines to flood-affected villagers in the Myitkyina area.",
     "text_kachin": "Hka hpyen a majaw jam jau hkrum nga ai Myitkyina makau grup yin na myu sha ni hpe Kachin Relief Fund hku nna ra kadawng nga ai malu masha hte tsi mawan ni shalai garum la lu sai.",
-    "file": "food-and-medicine-for-flood-affected-communities.json"
+    "file": "campaigns/food-and-medicine-for-flood-affected-communities.json"
   },
   {
     "title": "Sensei Kumhtat Gawng Mai: teaching karate to Kachin youth",
@@ -69,7 +69,7 @@
     "photos": [],
     "text": "Sensei Kumhtat Gawng Mai teaches karate with Myusha Gintawng Karate. He started in 2015 at the Je Yang IDP Camp near the China–Myanmar border, and today he teaches young Kachin people.\n\nHis story is a great example of resilience and commitment. Please support young people like his students by donating.\n\nWatch his story on Facebook: https://www.facebook.com/share/r/1BLp4e2G12",
     "text_kachin": "",
-    "file": "karate-instructor-sensei-kumhtat-gawng-mai.json"
+    "file": "campaigns/karate-instructor-sensei-kumhtat-gawng-mai.json"
   },
   {
     "title": "Medical supplies delivered to IDP camps",
@@ -82,6 +82,6 @@
     ],
     "text": "KRF provided essential medical supplies to IDP camps in July.",
     "text_kachin": "Kachin Relief Fund kaw nna lawu na IDP camps ni hta ahkyak ai tsi mawan ni July shata hta dangdi ai made shawng garum lu sai.",
-    "file": "medical-supplies-delivered-to-idp-camps.json"
+    "file": "campaigns/medical-supplies-delivered-to-idp-camps.json"
   }
 ]

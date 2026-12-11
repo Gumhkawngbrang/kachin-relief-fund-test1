@@ -50,7 +50,8 @@ When it works, tick **Enforce HTTPS**.
 ## Posting news (no coding)
 News is edited with **Pages CMS** (app.pagescms.org). Each post is its own file in `content/news/`; photos go in `assets/news/`.
 `data/news.json` (what the website reads) is rebuilt automatically from `content/news/`: don't edit it by hand.
-Posts with the category **Campaign** or **Emergency appeal** also show on the Campaigns page.
+Campaigns are in `content/campaigns/` (one file each) and are added to `data/news.json` with the category Campaign; they show on the Campaigns page along with any Emergency appeal posts.
+The Our work page's areas and gallery come from `content/our-work.json` (photos in `assets/images/`).
 Reports are in `content/reports/` (PDFs in `assets/reports/`) and are collected into `data/reports.json` the same way.
 See **POSTING-NEWS.md** for the step-by-step guide for managers. The form is set up in `.pages.yml`.
 - The News page and the home page "Latest news" load posts automatically, newest first.

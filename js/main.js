@@ -225,9 +225,12 @@ if (lb) {
     tx = null;
   });
 }
-const galleryItems = $$('.g-item');
-const galleryPhotos = galleryItems.map((it) => ({ src: it.dataset.full, alt: $('img', it).alt, caption: $('span', it).textContent }));
-galleryItems.forEach((it, i) => it.addEventListener('click', () => openLightbox(galleryPhotos, i)));
+function bindGallery() {
+  const galleryItems = $$('.g-item');
+  const galleryPhotos = galleryItems.map((it) => ({ src: it.dataset.full, alt: $('img', it).alt, caption: $('span', it).textContent }));
+  galleryItems.forEach((it, i) => { it.onclick = () => openLightbox(galleryPhotos, i); });
+}
+bindGallery();
 
 /* ---------- News: loaded from data/news.json (edited with Pages CMS) ---------- */
 const CATEGORY_LABELS = { emergency: 'Emergency appeal', news: 'News', campaign: 'Campaign', announcement: 'Announcement', event: 'Event' };
@@ -383,6 +386,42 @@ async function loadNews() {
   }
 }
 loadNews();
+
+/* ---------- Our work: areas and gallery from content/our-work.json (edited with Pages CMS) ---------- */
+async function loadOurWork() {
+  let data;
+  try {
+    const res = await fetch('content/our-work.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (err) {
+    return; // keep the cards and photos written into the page
+  }
+  const areasBox = $('#work-areas');
+  const areas = (Array.isArray(data.areas) ? data.areas : []).filter((a) => a && a.title);
+  if (areasBox && areas.length) {
+    areasBox.innerHTML = areas.map((a) => `<a href="#donate" class="tile reveal is-visible">
+      <div class="tile-img">${a.photo ? `<img src="${esc(photoUrl(a.photo))}" alt="" loading="lazy">` : '<div class="story-ph" aria-hidden="true"><img src="assets/logo-light.png" alt=""></div>'}</div>
+      <div class="tile-body">
+        <h3>${esc(a.title)}</h3>
+        <p>${esc(a.text || '')}</p>
+        <span class="tile-link">${esc(a.button || 'Support this work')}</span>
+      </div>
+    </a>`).join('');
+  }
+  const galleryBox = $('#gallery-grid');
+  const photos = (Array.isArray(data.gallery) ? data.gallery : []).filter((g) => g && g.photo);
+  if (galleryBox && photos.length) {
+    // a varied layout: some photos wide, some tall
+    const shape = (i) => (i % 6 === 0 ? ' g-wide' : i % 6 === 2 ? ' g-tall' : i % 6 === 5 ? ' g-wide' : '');
+    galleryBox.innerHTML = photos.map((g, i) => {
+      const src = esc(photoUrl(g.photo));
+      return `<button class="g-item${shape(i)} reveal is-visible" data-full="${src}"><img src="${src}" alt="${esc(g.caption || '')}" loading="lazy"><span>${esc(g.caption || '')}</span></button>`;
+    }).join('');
+    bindGallery();
+  }
+}
+loadOurWork();
 
 /* ---------- Reports: loaded from data/reports.json (edited with Pages CMS) ---------- */
 const REPORT_TYPES = { annual: 'Annual report', accounts: 'Accounts', project: 'Project report', other: 'Report' };

@@ -1,4 +1,4 @@
-# Runs automatically when a manager saves a news post or uploads photos in Pages CMS.
+# Runs automatically when a manager saves a post, campaign or report, or uploads photos, in Pages CMS.
 # 1. Shrinks large photos and removes hidden data (such as GPS location).
 # 2. Collects all posts in content/news/ into data/news.json, which the website reads.
 name: Update news
@@ -6,7 +6,7 @@ name: Update news
 on:
   push:
     branches: [main]
-    paths: ['content/news/**', 'assets/news/**', 'content/reports/**', 'scripts/build-news.py']
+    paths: ['content/news/**', 'content/campaigns/**', 'content/reports/**', 'assets/news/**', 'assets/images/**', 'scripts/build-news.py']
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       - name: Resize photos and remove location data
         run: |
           shopt -s nullglob nocaseglob
-          for f in assets/news/*.jpg assets/news/*.jpeg assets/news/*.png assets/news/*.webp; do
+          for f in assets/news/*.jpg assets/news/*.jpeg assets/news/*.png assets/news/*.webp assets/images/*.jpg assets/images/*.jpeg assets/images/*.png assets/images/*.webp; do
             w=$(identify -format '%w' "$f[0]" 2>/dev/null || echo 0)
             h=$(identify -format '%h' "$f[0]" 2>/dev/null || echo 0)
             has_meta=$(identify -format '%[EXIF:*]' "$f[0]" 2>/dev/null | head -c 1)
@@ -43,11 +43,11 @@ jobs:
 
       - name: Save changes
         run: |
-          if [ -n "$(git status --porcelain assets/news data/news.json data/reports.json)" ]; then
+          if [ -n "$(git status --porcelain assets/news assets/images data/news.json data/reports.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/news data/news.json data/reports.json
-            git commit -m "Update news list and optimise photos"
+            git add assets/news assets/images data/news.json data/reports.json
+            git commit -m "Update news, campaigns and reports lists and optimise photos"
             git pull --rebase origin main
             git push
           else

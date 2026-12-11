@@ -1,0 +1,74 @@
+{
+  "areas": [
+    {
+      "title": "Emergency relief",
+      "text": "Short-term relief aid for IDPs along the Kachin State–China border and those displaced within Kachin State: food, shelter and essentials.",
+      "photo": "/assets/images/rice-distribution-hall.jpg",
+      "button": "Support relief"
+    },
+    {
+      "title": "Medical support",
+      "text": "Grants to buy basic medical equipment and medicines for clinics and hospitals serving IDP camps.",
+      "photo": "/assets/images/pack-horse-supplies.jpg",
+      "button": "Support medical aid"
+    },
+    {
+      "title": "Education",
+      "text": "Grants for building schools and providing study materials, so displaced children can keep learning.",
+      "photo": "/assets/images/school-playground.jpg",
+      "button": "Support education"
+    },
+    {
+      "title": "Human rights",
+      "text": "Support with legal costs for victims of human rights abuses, and awareness programmes on human rights.",
+      "photo": "/assets/images/community-registration.jpg",
+      "button": "Support justice"
+    }
+  ],
+  "gallery": [
+    {
+      "photo": "/assets/images/community-registration.jpg",
+      "caption": "Families registering to receive aid"
+    },
+    {
+      "photo": "/assets/images/children-by-fire.jpg",
+      "caption": "Keeping children warm and learning"
+    },
+    {
+      "photo": "/assets/images/karate-class.jpg",
+      "caption": "Young people building confidence"
+    },
+    {
+      "photo": "/assets/images/rice-delivery-banner.jpg",
+      "caption": "Rice delivered to displaced families"
+    },
+    {
+      "photo": "/assets/images/school-playground.jpg",
+      "caption": "A safe place to learn and play"
+    },
+    {
+      "photo": "/assets/images/volunteers-packing-food.jpg",
+      "caption": "Volunteers packing food parcels"
+    },
+    {
+      "photo": "/assets/images/family-rice-delivery.jpg",
+      "caption": "Supplies reaching a family in need"
+    },
+    {
+      "photo": "/assets/images/pack-horse-supplies.jpg",
+      "caption": "Aid carried to hard-to-reach places"
+    },
+    {
+      "photo": "/assets/images/rice-distribution-hall.jpg",
+      "caption": "Food distribution for the community"
+    },
+    {
+      "photo": "/assets/images/uk-fundraising-stall.jpg",
+      "caption": "Fundraising here in the UK"
+    },
+    {
+      "photo": "/assets/images/agm-meeting.jpg",
+      "caption": "Our trustees and members"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Collect news posts (content/news/) into data/news.json and reports (content/reports/)
+"""Collect news posts (content/news/) and campaigns (content/campaigns/) into data/news.json and reports (content/reports/)
 into data/reports.json for the website.
 
 Each post is its own file (made by Pages CMS). The website reads data/news.json.
@@ -14,29 +14,32 @@ src = root / "content" / "news"
 out = root / "data" / "news.json"
 
 posts = []
-for f in sorted(src.glob("*.json")):
-    try:
-        p = json.loads(f.read_text(encoding="utf-8"))
-    except Exception as e:  # a broken file shouldn't stop the other posts
-        print(f"Skipping {f.name}: {e}", file=sys.stderr)
-        continue
-    if not isinstance(p, dict) or not str(p.get("title", "")).strip():
-        print(f"Skipping {f.name}: no headline", file=sys.stderr)
-        continue
-    photos = p.get("photos") or []
-    if isinstance(photos, str):
-        photos = [photos]
-    posts.append({
-        "title": str(p.get("title", "")).strip(),
-        "date": str(p.get("date") or "")[:10],
-        "category": p.get("category") or "news",
-        "alert": bool(p.get("alert")),
-        "draft": bool(p.get("draft")),
-        "photos": [str(x) for x in photos if x],
-        "text": p.get("text") or "",
-        "text_kachin": p.get("text_kachin") or "",
-        "file": f.name,
-    })
+# News posts keep their own category; everything in content/campaigns/ is a campaign.
+sources = [(src, None), (root / "content" / "campaigns", "campaign")]
+for folder, forced_category in sources:
+    for f in sorted(folder.glob("*.json")):
+        try:
+            p = json.loads(f.read_text(encoding="utf-8"))
+        except Exception as e:  # a broken file shouldn't stop the other posts
+            print(f"Skipping {f.name}: {e}", file=sys.stderr)
+            continue
+        if not isinstance(p, dict) or not str(p.get("title", "")).strip():
+            print(f"Skipping {f.name}: no headline", file=sys.stderr)
+            continue
+        photos = p.get("photos") or []
+        if isinstance(photos, str):
+            photos = [photos]
+        posts.append({
+            "title": str(p.get("title", "")).strip(),
+            "date": str(p.get("date") or "")[:10],
+            "category": forced_category or p.get("category") or "news",
+            "alert": bool(p.get("alert")),
+            "draft": bool(p.get("draft")),
+            "photos": [str(x) for x in photos if x],
+            "text": p.get("text") or "",
+            "text_kachin": p.get("text_kachin") or "",
+            "file": f"{folder.name}/{f.name}",
+        })
 
 # newest first; posts without a date go last
 posts.sort(key=lambda p: (p["date"] != "", p["date"]), reverse=True)

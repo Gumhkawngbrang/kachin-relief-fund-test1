@@ -1,12 +1,21 @@
 # Pages CMS settings: https://app.pagescms.org
-# This file decides what managers see when they post news. It does not change how the site looks.
-# Each news post is saved as its own file in content/news/.
+# This file decides what managers see when they edit the website. It does not change how the site looks.
+#   News and announcements -> content/news/       (one file per post)
+#   What we do > Our work  -> content/our-work.json (areas of work + photo gallery)
+#   What we do > Campaigns -> content/campaigns/  (one file per campaign)
+#   What we do > Reports   -> content/reports/    (one file per report)
 
 media:
   - name: news
-    label: News photos
+    label: News and campaign photos
     input: assets/news
     output: /assets/news
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: photos
+    label: Website photos
+    input: assets/images
+    output: /assets/images
     extensions: [jpg, jpeg, png, webp]
     rename: safe
   - name: reports
@@ -17,6 +26,7 @@ media:
     rename: safe
 
 content:
+  # ---------------- News ----------------
   - name: news
     label: News and announcements
     icon: News01
@@ -40,7 +50,7 @@ content:
         label: Headline
         type: string
         required: true
-        description: A short headline, e.g. "Emergency appeal for families in Bhamo".
+        description: A short headline, e.g. "Volunteers needed for our Christmas stall".
       - name: date
         label: Date
         type: date
@@ -53,9 +63,8 @@ content:
         default: news
         options:
           values:
-            - { value: emergency, label: Emergency appeal }
             - { value: news, label: News }
-            - { value: campaign, label: Campaign }
+            - { value: emergency, label: Emergency appeal }
             - { value: announcement, label: Announcement }
             - { value: event, label: Event }
       - name: alert
@@ -85,55 +94,175 @@ content:
         default: false
         description: Tick to save without showing it on the website.
 
-  - name: reports
-    label: Reports
-    icon: File01
-    type: collection
-    path: content/reports
-    format: json
-    filename: '{year}-{primary}.json'
-    subfolders: false
-    create:
-      label: New report
-    view:
-      fields: [title, year, type]
-      primary: title
-      sort: [year, title]
-      default:
-        sort: year
-        order: desc
-    fields:
-      - name: title
-        label: Report title
-        type: string
-        required: true
-        description: e.g. "Annual Report, year ending 31 August 2025".
-      - name: year
-        label: Year
-        type: string
-        required: true
-        description: e.g. 2025
-      - name: type
-        label: Type
-        type: select
-        default: annual
-        options:
-          values:
-            - { value: annual, label: Annual report }
-            - { value: accounts, label: Accounts }
-            - { value: project, label: Project report }
-            - { value: other, label: Other }
-      - name: description
-        label: Short description (optional)
-        type: text
-      - name: file
-        label: Upload the PDF
+  # ---------------- What we do ----------------
+  - name: what_we_do
+    label: What we do
+    type: group
+    items:
+      - name: our_work
+        label: Our work
         type: file
-        description: Upload the report as a PDF.
-        options:
-          media: reports
-          maxsize: 25MB
-      - name: link
-        label: Or a link to the report (optional)
-        type: string
-        description: Only if the report is stored somewhere else. An uploaded PDF is used first.
+        path: content/our-work.json
+        format: json
+        fields:
+          - name: areas
+            label: Areas of work
+            type: object
+            description: The cards on the "Our work" page. Drag to change the order.
+            list:
+              min: 1
+              max: 8
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Description
+                type: text
+                required: true
+              - name: photo
+                label: Photo
+                type: image
+                required: true
+                options:
+                  media: photos
+                  maxsize: 15MB
+              - name: button
+                label: Link text
+                type: string
+                default: Support this work
+                description: Shown at the bottom of the card, e.g. "Support education".
+          - name: gallery
+            label: Photo gallery
+            type: object
+            description: Photos in "Your support on the ground". Drag to change the order.
+            list:
+              max: 40
+              collapsible:
+                collapsed: true
+                summary: "{index}. {fields.caption}"
+            fields:
+              - name: photo
+                label: Photo
+                type: image
+                required: true
+                options:
+                  media: photos
+                  maxsize: 15MB
+              - name: caption
+                label: Caption
+                type: string
+                required: true
+                description: A short line about the photo, e.g. "Rice delivered to displaced families".
+
+      - name: campaigns
+        label: Campaigns
+        type: collection
+        path: content/campaigns
+        format: json
+        filename: '{year}-{month}-{day}-{primary}.json'
+        subfolders: false
+        create:
+          label: New campaign
+        view:
+          fields: [title, date, alert, draft]
+          primary: title
+          sort: [date, title]
+          search: [title, text]
+          default:
+            sort: date
+            order: desc
+        fields:
+          - name: title
+            label: Campaign name
+            type: string
+            required: true
+            description: e.g. "Christmas raffle tickets" or "Winter blankets appeal".
+          - name: date
+            label: Date
+            type: date
+            options:
+              format: yyyy-MM-dd
+            description: Newest campaigns are shown first.
+          - name: alert
+            label: Show as an alert banner at the top of the website
+            type: boolean
+            default: false
+            description: Use for urgent appeals. Untick it when the campaign is over.
+          - name: photos
+            label: Photos
+            type: image
+            description: Add up to 10 photos. The first photo is the main picture.
+            options:
+              media: news
+              multiple: { max: 10 }
+              maxsize: 15MB
+          - name: text
+            label: About the campaign
+            type: text
+            required: true
+            description: What it's for, how people can help, and any contact details. Leave an empty line between paragraphs.
+          - name: text_kachin
+            label: In Jinghpaw (optional)
+            type: text
+          - name: draft
+            label: Hide this campaign (draft)
+            type: boolean
+            default: false
+
+      - name: reports
+        label: Reports
+        icon: File01
+        type: collection
+        path: content/reports
+        format: json
+        filename: '{year}-{primary}.json'
+        subfolders: false
+        create:
+          label: New report
+        view:
+          fields: [title, year, type]
+          primary: title
+          sort: [year, title]
+          default:
+            sort: year
+            order: desc
+        fields:
+          - name: title
+            label: Report title
+            type: string
+            required: true
+            description: e.g. "Annual Report, year ending 31 August 2025".
+          - name: year
+            label: Year
+            type: string
+            required: true
+            description: e.g. 2025
+          - name: type
+            label: Type
+            type: select
+            default: annual
+            options:
+              values:
+                - { value: annual, label: Annual report }
+                - { value: accounts, label: Accounts }
+                - { value: project, label: Project report }
+                - { value: other, label: Other }
+          - name: description
+            label: Short description (optional)
+            type: text
+          - name: file
+            label: Upload the PDF
+            type: file
+            description: Upload the report as a PDF.
+            options:
+              media: reports
+              maxsize: 25MB
+          - name: link
+            label: Or a link to the report (optional)
+            type: string
+            description: Only if the report is stored somewhere else. An uploaded PDF is used first.
