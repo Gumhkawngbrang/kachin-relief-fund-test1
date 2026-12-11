@@ -9,8 +9,8 @@ No coding needed. You fill in a form and press **Save**. The post appears on the
 3. Choose the **kachin-relief-fund-test1** project.
 
 ## Post a news story or announcement
-1. In the menu on the left, click **News and announcements**.
-2. Click **Add an item** (at the bottom of the list).
+1. In the menu on the left, click **News and announcements**. You'll see a list of all posts, newest first.
+2. Click **New post**. A clean, empty form opens: you only fill in the new post.
 3. Fill in:
    - **Headline**: short and clear, e.g. "Emergency appeal for families in Bhamo".
    - **Date**: the date of the news. Newest posts show first.
@@ -19,16 +19,16 @@ No coding needed. You fill in a form and press **Save**. The post appears on the
      Large photos are shrunk automatically and their location data is removed.
    - **Story**: the text. Leave an empty line between paragraphs. Web links become clickable.
    - **Story in Jinghpaw**: optional.
-4. Click **Save**.
+4. Click **Save**. The website updates about 1–2 minutes later.
 
 ## Urgent appeals
 Tick **Show as an alert banner at the top of the website** to show a red "URGENT" bar on every page.
 When the appeal is over, open the post, untick it, and click **Save**.
 
 ## Edit, hide or delete a post
-- **Edit**: open the post, change it, click **Save**.
+- **Edit**: click the post in the list, change it, click **Save**.
 - **Hide without deleting**: tick **Hide this post (draft)** and click **Save**.
-- **Delete**: remove the item from the list and click **Save**.
+- **Delete**: open the post and use the delete option (or the menu next to it in the list).
 
 Every change is saved in the website's history, so mistakes can always be undone.
 

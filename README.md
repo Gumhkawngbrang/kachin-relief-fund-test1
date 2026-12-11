@@ -46,11 +46,12 @@ When it works, tick **Enforce HTTPS**.
 - [ ] **Photo consent**: confirm the charity is happy to publish photos showing children's faces.
 
 ## Posting news (no coding)
-News is edited with **Pages CMS** (app.pagescms.org) and stored in `data/news.json`; photos go in `assets/news/`.
+News is edited with **Pages CMS** (app.pagescms.org). Each post is its own file in `content/news/`; photos go in `assets/news/`.
+`data/news.json` (what the website reads) is rebuilt automatically from `content/news/`: don't edit it by hand.
 See **POSTING-NEWS.md** for the step-by-step guide for managers. The form is set up in `.pages.yml`.
 - The News page and the home page "Latest news" load posts automatically, newest first.
 - A post with "Show as an alert banner" ticked shows a red URGENT bar on every page.
-- `.github/workflows/optimise-news-photos.yml` shrinks uploaded photos and removes location data automatically.
+- `.github/workflows/update-news.yml` runs after every save: it shrinks uploaded photos, removes location data, and rebuilds `data/news.json` (via `scripts/build-news.py`).
 - Note: the news only loads when the site is served from a web address (e.g. GitHub Pages), not when `index.html` is opened directly from a computer.
 
 ## How the pages work

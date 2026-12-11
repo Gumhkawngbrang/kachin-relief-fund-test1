@@ -1,5 +1,6 @@
 # Pages CMS settings: https://app.pagescms.org
 # This file decides what managers see when they post news. It does not change how the site looks.
+# Each news post is saved as its own file in content/news/.
 
 media:
   - name: news
@@ -13,9 +14,21 @@ content:
   - name: news
     label: News and announcements
     icon: News01
-    type: file
-    path: data/news.json
-    list: true
+    type: collection
+    path: content/news
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    subfolders: false
+    create:
+      label: New post
+    view:
+      fields: [title, date, category, alert, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, text]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Headline

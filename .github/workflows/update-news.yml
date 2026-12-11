@@ -1,23 +1,23 @@
-# Runs automatically when a manager uploads news photos through Pages CMS.
-# Shrinks large photos so the website stays fast, and removes hidden data
-# such as the GPS location where the photo was taken.
-name: Optimise news photos
+# Runs automatically when a manager saves a news post or uploads photos in Pages CMS.
+# 1. Shrinks large photos and removes hidden data (such as GPS location).
+# 2. Collects all posts in content/news/ into data/news.json, which the website reads.
+name: Update news
 
 on:
   push:
     branches: [main]
-    paths: ['assets/news/**']
+    paths: ['content/news/**', 'assets/news/**', 'scripts/build-news.py']
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: optimise-news-photos
+  group: update-news
   cancel-in-progress: false
 
 jobs:
-  optimise:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,15 +38,18 @@ jobs:
             fi
           done
 
-      - name: Save optimised photos
+      - name: Build the news list
+        run: python3 scripts/build-news.py
+
+      - name: Save changes
         run: |
-          if [ -n "$(git status --porcelain assets/news)" ]; then
+          if [ -n "$(git status --porcelain assets/news data/news.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/news
-            git commit -m "Optimise news photos"
+            git add assets/news data/news.json
+            git commit -m "Update news list and optimise photos"
             git pull --rebase origin main
             git push
           else
-            echo "Nothing to optimise"
+            echo "Nothing to update"
           fi
