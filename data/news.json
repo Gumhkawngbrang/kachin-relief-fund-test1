@@ -1,5 +1,18 @@
 [
   {
+    "title": "Test News",
+    "date": "2026-12-11",
+    "category": "news",
+    "alert": true,
+    "draft": false,
+    "photos": [
+      "/assets/news/img-7458.jpeg"
+    ],
+    "text": "This is the test news ",
+    "text_kachin": "N dai gaw test re ai ",
+    "file": "2026-12-11-test-news.json"
+  },
+  {
     "title": "AGM 2024/2025",
     "date": "2025-06-14",
     "category": "announcement",
