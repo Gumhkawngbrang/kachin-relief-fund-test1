@@ -1,0 +1,12 @@
+{
+  "title": "Test News ",
+  "date": "2026-12-11",
+  "category": "news",
+  "alert": true,
+  "photos": [
+    "/assets/news/img-7458.jpeg"
+  ],
+  "text": "This is the test news ",
+  "text_kachin": "N dai gaw test re ai ",
+  "draft": false
+}
