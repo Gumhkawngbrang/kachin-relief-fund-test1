@@ -562,10 +562,9 @@ filters.forEach((btn) => btn.addEventListener('click', () => {
 }));
 
 /* ---------- Contact form ----------
-   To receive messages in the charity's inbox, sign up at formspree.io, create a form,
-   and paste its address below, e.g. 'https://formspree.io/f/abcd1234'.
-   While it is empty, the form opens the visitor's email app instead (the old behaviour). */
-const FORM_ENDPOINT = '';
+   Messages go through Formspree to the charity's inbox. Manage the form at formspree.io.
+   If this is ever emptied, the form falls back to a normal (non-JavaScript) Formspree submit. */
+const FORM_ENDPOINT = 'https://formspree.io/f/myejdggk';
 const form = $('#contact-form');
 const thanks = $('#form-thanks');
 if (form) {

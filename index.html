@@ -743,9 +743,9 @@
             <!-- TODO: add postal address once confirmed -->
           </ul>
         </div>
-        <form class="contact-form reveal" id="contact-form" action="mailto:info@kachinrelief.org.uk" method="post" enctype="text/plain" novalidate>
-          <!-- Messages are sent by the form service set in FORM_ENDPOINT in js/main.js.
-               Until that is set, the form falls back to opening the visitor's email app. -->
+        <form class="contact-form reveal" id="contact-form" action="https://formspree.io/f/myejdggk" method="POST" novalidate>
+          <!-- Messages are sent through Formspree (https://formspree.io/f/myejdggk) to the charity's inbox.
+               To change it, update this action and FORM_ENDPOINT in js/main.js. -->
           <label class="field"><input type="text" name="name" placeholder=" " required autocomplete="name"><span>Your name</span></label>
           <label class="field"><input type="email" name="email" placeholder=" " required autocomplete="email"><span>Email address</span></label>
           <label class="field"><textarea name="message" rows="5" placeholder=" " required></textarea><span>How can we help?</span></label>
