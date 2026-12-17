@@ -55,3 +55,15 @@ Every change is saved in the website's history, so mistakes can always be undone
 ## Before you post
 - Check the charity is happy to publish the photos, especially photos of children.
 - Don't include people's home addresses or other private details.
+
+## Daily news drafts (prepared by Claude)
+Every morning Claude checks trusted sources (such as ReliefWeb, BBC, The Irrawaddy, Frontier Myanmar and GOV.UK)
+for important news about Kachin State. When there is something worth sharing, it writes a short summary in its own
+words, with a link to the source, and saves it in **News and announcements** as a **hidden draft**.
+
+Drafts never appear on the website by themselves. To publish one:
+1. Open **News and announcements** and look for posts with **Hide this post (draft)** ticked.
+2. Read it and check it against the source link. Edit anything you want, and add a photo of your own if you have one
+   (don't use photos from news websites: they are copyrighted).
+3. Untick **Hide this post (draft)** and click **Save**.
+If a draft isn't useful, just delete it.

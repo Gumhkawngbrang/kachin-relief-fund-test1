@@ -88,6 +88,14 @@ content:
       - name: text_kachin
         label: Story in Jinghpaw (optional)
         type: text
+      - name: source_name
+        label: Source name (optional)
+        type: string
+        description: If the story comes from another organisation, e.g. "ReliefWeb (UN OCHA)".
+      - name: source_url
+        label: Source link (optional)
+        type: string
+        description: The web address of the original article.
       - name: draft
         label: Hide this post (draft)
         type: boolean

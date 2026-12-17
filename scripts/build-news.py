@@ -26,6 +26,8 @@ for folder, forced_category in sources:
         if not isinstance(p, dict) or not str(p.get("title", "")).strip():
             print(f"Skipping {f.name}: no headline", file=sys.stderr)
             continue
+        if p.get("draft"):
+            continue  # drafts stay in content/ only and are not published
         photos = p.get("photos") or []
         if isinstance(photos, str):
             photos = [photos]
@@ -38,6 +40,8 @@ for folder, forced_category in sources:
             "photos": [str(x) for x in photos if x],
             "text": p.get("text") or "",
             "text_kachin": p.get("text_kachin") or "",
+            "source_name": str(p.get("source_name") or "").strip(),
+            "source_url": str(p.get("source_url") or "").strip(),
             "file": f"{folder.name}/{f.name}",
         })
 

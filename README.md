@@ -59,6 +59,13 @@ See **POSTING-NEWS.md** for the step-by-step guide for managers. The form is set
 - `.github/workflows/update-news.yml` runs after every save: it shrinks uploaded photos, removes location data, and rebuilds `data/news.json` (via `scripts/build-news.py`).
 - Note: the news only loads when the site is served from a web address (e.g. GitHub Pages), not when `index.html` is opened directly from a computer.
 
+## Daily news drafts
+A scheduled Claude task runs each morning, looks for important Kachin State news from trusted sources and saves
+up to two summaries as **drafts** in `content/news/` (with `source_name` and `source_url`). Drafts are not published:
+`scripts/build-news.py` leaves them out of `data/news.json`. `data/auto-news-log.json` records the articles already
+used so the same story isn't drafted twice. Note: the repository is public, so draft files can be seen by anyone
+who browses the repository's files (they are only summaries of public news).
+
 ## How the pages work
 The site is one file (`index.html`) split into pages. Each page is a block like
 `<div class="view" id="about" data-title="About us">`, marked with a comment `PAGE: About us`.

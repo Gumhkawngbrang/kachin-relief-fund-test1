@@ -289,6 +289,12 @@ function openPost(post) {
   const kac = $('.post-kachin', modal);
   kac.innerHTML = post.text_kachin ? toParagraphs(post.text_kachin) : '';
   kac.hidden = !post.text_kachin;
+  const src = $('.post-source', modal);
+  if (src) {
+    const name = post.source_name || (post.source_url ? new URL(post.source_url).hostname.replace(/^www\./, '') : '');
+    src.innerHTML = post.source_url ? `Source: <a href="${esc(post.source_url)}" target="_blank" rel="noopener">${esc(name)} ↗</a>` : (name ? `Source: ${esc(name)}` : '');
+    src.hidden = !name;
+  }
   const thumbs = $('.post-photos', modal);
   thumbs.innerHTML = post.photos.length > 1 ? post.photos.map((src, i) => `<button type="button" data-i="${i}" aria-label="View photo ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('') : '';
   $$('button', thumbs).forEach((b) => b.addEventListener('click', () => openLightbox(photos, Number(b.dataset.i))));
@@ -333,6 +339,8 @@ async function loadNews() {
       photos: (Array.isArray(p.photos) ? p.photos : (p.photos ? [p.photos] : [])).map(photoUrl).filter(Boolean),
       text: p.text || '',
       text_kachin: p.text_kachin || '',
+      source_name: p.source_name || '',
+      source_url: /^https?:\/\//i.test(p.source_url || '') ? p.source_url : '',
       order,
     }))
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.order - b.order);
