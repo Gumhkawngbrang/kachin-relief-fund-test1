@@ -13,21 +13,6 @@
     "file": "news/2026-12-20-civilian-killed-and-residents-detained-in-raids-in-hpakant.json"
   },
   {
-    "title": "Test News",
-    "date": "2026-12-11",
-    "category": "news",
-    "alert": true,
-    "draft": false,
-    "photos": [
-      "/assets/news/img-7458.jpeg"
-    ],
-    "text": "This is the test news ",
-    "text_kachin": "N dai gaw test re ai ",
-    "source_name": "",
-    "source_url": "",
-    "file": "news/2026-12-11-test-news.json"
-  },
-  {
     "title": "Christmas raffle tickets",
     "date": "2026-11-28",
     "category": "campaign",
