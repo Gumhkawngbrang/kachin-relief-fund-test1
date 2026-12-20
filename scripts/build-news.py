@@ -1,5 +1,5 @@
-"""Collect news posts (content/news/) and campaigns (content/campaigns/) into data/news.json and reports (content/reports/)
-into data/reports.json for the website.
+"""Collect news posts (content/news/) and campaigns (content/campaigns/) into data/news.json, reports (content/reports/)
+into data/reports.json and shop products (content/shop/) into data/shop.json for the website.
 
 Each post is its own file (made by Pages CMS). The website reads data/news.json.
 Runs automatically on GitHub (see .github/workflows/update-news.yml).
@@ -79,3 +79,38 @@ for f in sorted(rsrc.glob("*.json")):
 reports.sort(key=lambda r: (r["year"], r["title"]), reverse=True)
 rout.write_text(json.dumps(reports, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(f"Wrote {len(reports)} reports to {rout.relative_to(root)}")
+
+# ---------- Shop products ----------
+ssrc = root / "content" / "shop"
+sout = root / "data" / "shop.json"
+products = []
+for f in sorted(ssrc.glob("*.json")):
+    try:
+        p = json.loads(f.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"Skipping {f.name}: {e}", file=sys.stderr)
+        continue
+    if not isinstance(p, dict) or not str(p.get("name", "")).strip() or p.get("hidden"):
+        continue
+    photos = p.get("photos") or []
+    if isinstance(photos, str):
+        photos = [photos]
+    try:
+        order = float(p.get("order") if p.get("order") not in (None, "") else 100)
+    except (TypeError, ValueError):
+        order = 100
+    products.append({
+        "name": str(p.get("name", "")).strip(),
+        "price": str(p.get("price") or "").strip(),
+        "category": p.get("category") or "other",
+        "photos": [str(x) for x in photos if x],
+        "description": p.get("description") or "",
+        "options": str(p.get("options") or "").strip(),
+        "square_link": str(p.get("square_link") or "").strip(),
+        "sold_out": bool(p.get("sold_out")),
+        "sample": bool(p.get("sample")),
+        "order": order,
+    })
+products.sort(key=lambda p: (p["order"], p["name"].lower()))
+sout.write_text(json.dumps(products, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+print(f"Wrote {len(products)} products to {sout.relative_to(root)}")

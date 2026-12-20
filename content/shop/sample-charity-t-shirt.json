@@ -1,0 +1,13 @@
+{
+  "name": "Charity T-shirt",
+  "price": "15",
+  "category": "clothing",
+  "photos": [],
+  "description": "A soft cotton T-shirt with The Kachin Relief Fund logo.",
+  "options": "Sizes: S, M, L, XL, XXL",
+  "square_link": "",
+  "sold_out": false,
+  "sample": true,
+  "hidden": false,
+  "order": 50
+}

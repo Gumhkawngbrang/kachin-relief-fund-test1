@@ -556,18 +556,85 @@ if (heroDonate) heroDonate.addEventListener('click', () => {
   setAmount(heroAmount);
 });
 
-/* ---------- Shop filters ---------- */
-const filters = $$('.filter');
-const products = $$('.product');
-filters.forEach((btn) => btn.addEventListener('click', () => {
-  filters.forEach((b) => b.classList.toggle('is-active', b === btn));
-  const f = btn.dataset.filter;
-  products.forEach((p) => {
-    const show = f === 'all' || p.dataset.category === f;
-    p.hidden = !show;
-    if (show) { p.classList.add('is-visible'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); }
-  });
-}));
+/* ---------- Shop: products from data/shop.json (edited with Pages CMS) ---------- */
+const SHOP_CATEGORIES = { cards: 'Cards', gifts: 'Gifts', clothing: 'Clothing', food: 'Food', books: 'Books and music', other: 'Other' };
+const SHOP_ICON = '<svg viewBox="0 0 24 24"><path d="M7 8V7a5 5 0 0 1 10 0v1h3l-1 13H5L4 8h3Zm2 0h6V7a3 3 0 0 0-6 0v1Z"/></svg>';
+const fmtPrice = (p) => {
+  const v = String(p || '').trim().replace(/^£\s*/, '');
+  if (!v) return '';
+  const n = Number(v);
+  return Number.isFinite(n) ? `£${Number.isInteger(n) ? n : n.toFixed(2)}` : `£${v}`;
+};
+async function loadShop() {
+  const grid = $('#product-grid');
+  if (!grid) return;
+  let items;
+  try {
+    const res = await fetch('data/shop.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    items = await res.json();
+  } catch (err) {
+    grid.innerHTML = '<p class="empty-news">The shop couldn\'t be loaded just now. Please refresh the page.</p>';
+    return;
+  }
+  if (!Array.isArray(items) || !items.length) {
+    grid.innerHTML = '<p class="empty-news">Our shop is coming soon. Please check back later.</p>';
+    return;
+  }
+  items = items.map((it) => ({ ...it, photos: (it.photos || []).map(photoUrl).filter(Boolean), link: /^https?:\/\//i.test(it.square_link || '') ? it.square_link : '' }));
+  grid.innerHTML = items.map((it, i) => {
+    let button;
+    if (it.sample) button = '<span class="btn btn-small is-disabled" aria-disabled="true">Example only</span>';
+    else if (it.sold_out) button = '<span class="btn btn-small is-disabled" aria-disabled="true">Sold out</span>';
+    else if (it.link) button = `<a href="${esc(it.link)}" class="btn btn-small btn-shine" target="_blank" rel="noopener">Buy now <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> ${esc(it.name)} (opens Square checkout in a new tab)</span></a>`;
+    else button = '<span class="btn btn-small is-disabled" aria-disabled="true">Coming soon</span>';
+    const photo = it.photos[0];
+    return `<article class="product reveal is-visible${it.sold_out ? ' is-sold-out' : ''}" data-category="${esc(it.category)}">
+      <div class="product-img">
+        ${photo ? `<button type="button" class="product-photo" data-i="${i}" aria-label="View photos of ${esc(it.name)}"><img src="${esc(photo)}" alt="${esc(it.name)}" loading="lazy"></button>` : `<div class="product-ph" aria-hidden="true">${SHOP_ICON}<span>Photo coming soon</span></div>`}
+        ${it.sample ? '<span class="sample-badge">Example</span>' : ''}
+        ${it.sold_out ? '<span class="sold-badge">Sold out</span>' : ''}
+        ${it.photos.length > 1 ? `<span class="photo-count">${it.photos.length} photos</span>` : ''}
+      </div>
+      <div class="product-body">
+        <h3>${esc(it.name)}</h3>
+        ${it.description ? `<p>${esc(it.description)}</p>` : ''}
+        ${it.options ? `<p class="product-options">${esc(it.options)}</p>` : ''}
+        <div class="product-foot">
+          <strong class="price">${esc(fmtPrice(it.price))}</strong>
+          ${button}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  $$('.product-photo', grid).forEach((b) => b.addEventListener('click', () => {
+    const it = items[Number(b.dataset.i)];
+    openLightbox(it.photos.map((src) => ({ src, alt: it.name, caption: it.name })), 0);
+  }));
+
+  const notice = $('#shop-notice');
+  if (notice) notice.hidden = !items.some((it) => it.sample);
+
+  // category buttons only for categories that have products
+  const filterBox = $('#shop-filters');
+  const cats = [...new Set(items.map((it) => it.category))];
+  if (filterBox && cats.length > 1) {
+    filterBox.innerHTML = ['<button type="button" class="filter is-active" data-filter="all">All</button>']
+      .concat(cats.map((c) => `<button type="button" class="filter" data-filter="${esc(c)}">${esc(SHOP_CATEGORIES[c] || c)}</button>`)).join('');
+    filterBox.hidden = false;
+    const products = $$('.product', grid);
+    $$('.filter', filterBox).forEach((btn) => btn.addEventListener('click', () => {
+      $$('.filter', filterBox).forEach((b) => b.classList.toggle('is-active', b === btn));
+      const f = btn.dataset.filter;
+      products.forEach((p) => {
+        const show = f === 'all' || p.dataset.category === f;
+        p.hidden = !show;
+        if (show) { p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); }
+      });
+    }));
+  }
+}
+loadShop();
 
 /* ---------- Contact form ----------
    Messages go through Formspree to the charity's inbox. Manage the form at formspree.io.

@@ -45,6 +45,23 @@ When the appeal is over, open the post, untick it, and click **Save**.
 3. Under **Upload the PDF**, upload the report file.
 4. Click **Save**. It appears on **What we do → Reports** about 1–2 minutes later, newest first.
 
+## Shop: add or update a product
+**In Square first** (squareup.com, sign in):
+1. **Items** > **Item library** > **Create item**: name, price, photo, and sizes as variations if needed.
+   Turn on **Track stock** and enter how many you have.
+2. **Payments** > **Payment links** > **Create link** > **Sell an item**, choose the item, and save.
+   Copy the link (it looks like https://square.link/u/...).
+
+**Then in Pages CMS:**
+1. Click **Shop**, then **New product** (or open a sample item to turn it into a real one).
+2. Fill in the name, price (same as in Square), category, photos and description, and paste the **Square payment link**.
+3. If you edited a sample, untick **Example item (not for sale)**.
+4. Click **Save**. The product appears on the Shop page about 1–2 minutes later, with a **Buy now** button.
+
+**When something sells out:** Square's stock count shows it. Open the product in Pages CMS, tick **Sold out**, and Save.
+The website then shows "Sold out" instead of the Buy button. Untick it when new stock arrives.
+**Delete the sample items** once your real products are in.
+
 ## Edit, hide or delete a post
 - **Edit**: click the post in the list, change it, click **Save**.
 - **Hide without deleting**: tick **Hide this post (draft)** and click **Save**.
@@ -55,15 +72,3 @@ Every change is saved in the website's history, so mistakes can always be undone
 ## Before you post
 - Check the charity is happy to publish the photos, especially photos of children.
 - Don't include people's home addresses or other private details.
-
-## Daily news drafts (prepared by Claude)
-Every morning Claude checks trusted sources (such as ReliefWeb, BBC, The Irrawaddy, Frontier Myanmar and GOV.UK)
-for important news about Kachin State. When there is something worth sharing, it writes a short summary in its own
-words, with a link to the source, and saves it in **News and announcements** as a **hidden draft**.
-
-Drafts never appear on the website by themselves. To publish one:
-1. Open **News and announcements** and look for posts with **Hide this post (draft)** ticked.
-2. Read it and check it against the source link. Edit anything you want, and add a photo of your own if you have one
-   (don't use photos from news websites: they are copyrighted).
-3. Untick **Hide this post (draft)** and click **Save**.
-If a draft isn't useful, just delete it.

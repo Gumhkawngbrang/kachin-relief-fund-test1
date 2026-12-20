@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Christmas cards (pack of 10)",
+    "price": "8",
+    "category": "cards",
+    "photos": [],
+    "description": "Charity Christmas cards with a Kachin-inspired design. Blank inside for your message.",
+    "options": "",
+    "square_link": "",
+    "sold_out": false,
+    "sample": true,
+    "order": 10.0
+  },
+  {
+    "name": "Greeting cards (pack of 6)",
+    "price": "6",
+    "category": "cards",
+    "photos": [],
+    "description": "A set of all-occasion cards featuring traditional Kachin patterns.",
+    "options": "",
+    "square_link": "",
+    "sold_out": false,
+    "sample": true,
+    "order": 20.0
+  },
+  {
+    "name": "Kachin pattern tote bag",
+    "price": "12",
+    "category": "gifts",
+    "photos": [],
+    "description": "A sturdy cotton tote bag printed with a Manau-inspired design.",
+    "options": "",
+    "square_link": "",
+    "sold_out": false,
+    "sample": true,
+    "order": 30.0
+  },
+  {
+    "name": "Charity mug",
+    "price": "9",
+    "category": "gifts",
+    "photos": [],
+    "description": "A ceramic mug with The Kachin Relief Fund logo.",
+    "options": "",
+    "square_link": "",
+    "sold_out": false,
+    "sample": true,
+    "order": 40.0
+  },
+  {
+    "name": "Charity T-shirt",
+    "price": "15",
+    "category": "clothing",
+    "photos": [],
+    "description": "A soft cotton T-shirt with The Kachin Relief Fund logo.",
+    "options": "Sizes: S, M, L, XL, XXL",
+    "square_link": "",
+    "sold_out": false,
+    "sample": true,
+    "order": 50.0
+  },
+  {
+    "name": "Woven Kachin scarf",
+    "price": "20",
+    "category": "clothing",
+    "photos": [],
+    "description": "A scarf in traditional Kachin colours and weave.",
+    "options": "",
+    "square_link": "",
+    "sold_out": false,
+    "sample": true,
+    "order": 60.0
+  }
+]

@@ -4,6 +4,7 @@
 #   What we do > Our work  -> content/our-work.json (areas of work + photo gallery)
 #   What we do > Campaigns -> content/campaigns/  (one file per campaign)
 #   What we do > Reports   -> content/reports/    (one file per report)
+#   Shop                   -> content/shop/       (one file per product)
 
 media:
   - name: news
@@ -16,6 +17,12 @@ media:
     label: Website photos
     input: assets/images
     output: /assets/images
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: shop
+    label: Shop photos
+    input: assets/shop
+    output: /assets/shop
     extensions: [jpg, jpeg, png, webp]
     rename: safe
   - name: reports
@@ -274,3 +281,85 @@ content:
             label: Or a link to the report (optional)
             type: string
             description: Only if the report is stored somewhere else. An uploaded PDF is used first.
+
+  # ---------------- Shop ----------------
+  - name: shop
+    label: Shop
+    type: collection
+    path: content/shop
+    format: json
+    filename: '{primary}.json'
+    subfolders: false
+    create:
+      label: New product
+    view:
+      fields: [name, price, category, sold_out, sample, hidden]
+      primary: name
+      sort: [order, name, price]
+      search: [name, description]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Product name
+        type: string
+        required: true
+        description: e.g. "Charity T-shirt" or "Christmas cards (pack of 10)".
+      - name: price
+        label: Price in £
+        type: string
+        required: true
+        description: Just the number, e.g. 12 or 7.50. Use the same price as in Square.
+      - name: category
+        label: Category
+        type: select
+        default: gifts
+        options:
+          values:
+            - { value: cards, label: Cards }
+            - { value: gifts, label: Gifts }
+            - { value: clothing, label: Clothing }
+            - { value: food, label: Food }
+            - { value: books, label: Books and music }
+            - { value: other, label: Other }
+      - name: photos
+        label: Photos
+        type: image
+        description: Up to 6 photos. The first photo is the main picture.
+        options:
+          media: shop
+          multiple: { max: 6 }
+          maxsize: 15MB
+      - name: description
+        label: Description
+        type: text
+        description: One or two sentences about the product.
+      - name: options
+        label: Sizes or options (optional)
+        type: string
+        description: 'e.g. "Sizes: S, M, L, XL". Shoppers choose on the Square checkout page.' 
+      - name: square_link
+        label: Square payment link
+        type: string
+        description: Paste the payment link for this item from Square (Payment links > Create link > Sell an item). Without a link the button says "Coming soon".
+      - name: sold_out
+        label: Sold out
+        type: boolean
+        default: false
+        description: Tick when Square shows the stock has run out. Untick when you have more.
+      - name: sample
+        label: Example item (not for sale)
+        type: boolean
+        default: false
+        description: Only for the sample items. Untick, or delete the item, once it is a real product.
+      - name: hidden
+        label: Hide this product
+        type: boolean
+        default: false
+        description: Removes it from the website without deleting it.
+      - name: order
+        label: Position
+        type: number
+        default: 100
+        description: Lower numbers show first (e.g. 10, 20, 30).
